@@ -1,0 +1,26 @@
+{
+  "foundation": {
+    "foundation": 27
+  },
+  "clockwork": {
+    "clockwork": 75
+  },
+  "archetypes": {
+    "archetypes": 24
+  },
+  "loadout": {
+    "loadout": 960,
+    "swaps": 192
+  },
+  "matrix": {
+    "matrix": 1344,
+    "best": 27,
+    "diagnostics": 81,
+    "matched": 9
+  },
+  "access": {
+    "timing": 48,
+    "worlds": 49152,
+    "milestones": 15
+  }
+}

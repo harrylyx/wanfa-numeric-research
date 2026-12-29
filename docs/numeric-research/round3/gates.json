@@ -1,0 +1,10 @@
+{
+ "version":"r3-2026-12-29","status":"candidate_predeclared_not_product_approved",
+ "calibration_dev_teams":[["sword","body","medic"],["thunder","poison","array"],["summon","body","array"],["sword","thunder","summon"]],
+ "base_enemy_types":["melee","pack","armor","ward","healer","burst"],
+ "held_out_enemy_type":"purge_flank",
+ "ordinary":{"mean_win_min":0.85,"p50_win_seconds_min":10,"p50_win_seconds_max":35},
+ "challenge":{"mean_win_min":0.40,"mean_win_max":0.85,"intermediate_cells_min_fraction":0.20,"intermediate_cell_win_min":0.10,"intermediate_cell_win_max":0.90,"pure_damage_universal_max":0.95,"viable_team_win_min":0.60,"viable_team_enemy_count_min":3,"different_mechanism_advantages_min":2},
+ "economy":{"first_item_seconds":300,"first_craft_available_seconds":1800,"first_enhance_available_seconds":3600,"first_reforge_available_seconds":7200,"no_negative_ledger":true,"no_silent_high_value_loss":true},
+ "formation":{"common_action_recovery_cost":true,"high_rarity_not_required":true,"equipment_budget_conservation":true}
+}

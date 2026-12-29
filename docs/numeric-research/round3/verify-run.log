@@ -1,0 +1,17 @@
+{
+  "locked_replay_samples": 20,
+  "same_level_extreme_cases": 5,
+  "far_gap_explicitly_rejected_not_passed": true,
+  "policy_pairs": 1736,
+  "adaptive_win_delta": 0.5126728110599078,
+  "adaptive_win_gain_count": 909,
+  "adaptive_win_loss_count": 19,
+  "defense_vs_adaptive_delta": -0.004608294930875576,
+  "defense_vs_adaptive_gain_count": 50,
+  "defense_vs_adaptive_loss_count": 58,
+  "legendary_pairs": 560,
+  "legendary_win_delta": 0.008928571428571428,
+  "legendary_enemy_hp_delta": -0.0033743681224822747,
+  "deterministic_1h_equal": true,
+  "hash": 4186729457
+}

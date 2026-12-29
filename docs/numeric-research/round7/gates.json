@@ -1,0 +1,11 @@
+{
+ "id":"r7-01", "approval":"research only",
+ "development":{"seed":710001,"n":24,"teams":["012","345","601","516","126","305"],"enemies":["armor","burst","plague","pack"],"candidates":[[0.84,0.78],[0.94,0.80],[1.04,0.82],[1.12,0.88],[1.20,0.94],[1.32,1.0]]},
+ "holdout":{"seed":810001,"n":256,"teams":["062","135","243","501","416","325"],"enemies":["ward","healer","rot","flank"],"screen_seed":820001,"qd_seed":830001,"sensitivity_seed":840001,"economic_seed":850001},
+ "roles":["sword","thunder","poison","body","summon","medic","array"],
+ "pressure":[0,0.7,1,1.3,1.6,2.2],
+ "gates":{"ordinary_min":0.85,"ordinary_p50":[10,35],"mid":[0.4,0.85],"max_win_1.6":0.5,"max_win_2.2":0.5,"useful_stat":0.03,"useful_mechanism":0.05,"min_cells":3,"max_top_share":0.6,"viable":0.6,"max_single_effect_share":0.75,"first_item":300,"craft_or_enhance_funded":3600,"wash_funded":7200,"wash_useful":0.03},
+ "qd":{"pairs":"ABDEF ordered distinct","forms":[1,2,4],"profiles":["offense","defense","sustain","trigger"],"hp":[0.45,0.7,0.9],"hps":[0.2,1,3],"procs":[0.1,0.3,0.6],"feasible":0.5,"screen_n":8,"teams":["062","135","416"],"enemies":["ward","rot","flank"],"pressure":[1.6,2.2]},
+ "economic_policies":["fixed","auto","daily","active","low","set","enhance","inherit","wash","alternate"],
+ "gate_notes":"See PLAN.md. One independent final holdout. Failure remains failed."
+}

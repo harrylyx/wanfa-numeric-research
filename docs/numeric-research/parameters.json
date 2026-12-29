@@ -1,0 +1,199 @@
+{
+  "version": "candidate-0.1",
+  "status": "illustrative_unapproved",
+  "scaling": {
+    "log_linear": 0.028,
+    "log_curvature": 0.75,
+    "knee": 30
+  },
+  "combat": {
+    "tick_s": 0.25,
+    "timeout_s": 75,
+    "rest_s": 3,
+    "armor_k": 45,
+    "mitigation_max": 0.8,
+    "resist_max": 0.7,
+    "variance": 0.08,
+    "crit_base": 0.08,
+    "crit_extra": 0.65,
+    "crit_rate_cap": 0.8,
+    "crit_extra_cap": 1.5,
+    "haste_cap": 0.8,
+    "pen_cap": 0.7,
+    "rating_k": 22,
+    "shield_cap_hp": 0.5,
+    "proc_budget_per_root": 3,
+    "action_interval_min": 0.5,
+    "global_tick_event_cap": 128,
+    "dot_stacks_max": 10,
+    "summon_max": 2
+  },
+  "gear": {
+    "slot_budget": [
+      12,
+      12,
+      9,
+      9,
+      9,
+      9
+    ],
+    "quality_mult": [
+      1,
+      1.15,
+      1.3,
+      1.42,
+      1.55
+    ],
+    "affix_count": [
+      1,
+      2,
+      3,
+      3,
+      4
+    ],
+    "mechanic_reserve": [
+      0,
+      0,
+      0,
+      0.18,
+      0.24
+    ],
+    "tier_fraction": [
+      0.62,
+      0.72,
+      0.82,
+      0.91,
+      1
+    ],
+    "enhance_gain": 0.08,
+    "quality_weights": [
+      0.52,
+      0.3,
+      0.13,
+      0.04,
+      0.01
+    ],
+    "drop_probability": 0.62,
+    "boss_every": 5,
+    "boss_quality_weights": [
+      0.25,
+      0.37,
+      0.25,
+      0.1,
+      0.03
+    ],
+    "reforge_cost_essence": 18,
+    "reforge_cost_stone": 24,
+    "craft_cost_iron": 12,
+    "craft_cost_stone": 36,
+    "salvage_iron": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "salvage_essence": [
+      2,
+      4,
+      7,
+      11,
+      16
+    ]
+  },
+  "gacha": {
+    "companion": {
+      "base": 0.04,
+      "soft_start": 17,
+      "slope": 0.06,
+      "hard": 30,
+      "featured": 0.5,
+      "daily_income": 5
+    },
+    "pet": {
+      "base": 0.06,
+      "soft_start": 12,
+      "slope": 0.08,
+      "hard": 24,
+      "featured": 0.5,
+      "daily_income": 3
+    }
+  },
+  "economy": {
+    "offline_cap_h": 8,
+    "initial_stone": 36,
+    "initial_iron": 12,
+    "initial_essence": 0,
+    "stone_per_win": 5,
+    "iron_per_win": 2,
+    "essence_per_win": 1,
+    "xp_per_win": 6,
+    "level_xp_base": 55,
+    "level_xp_linear": 4,
+    "reward_growth": 0.014,
+    "cost_growth": 0.02,
+    "enhance_cost_base": 12,
+    "enhance_cost_growth": 1.28,
+    "first_clear_stone": 15,
+    "first_boss_draw_token": 1,
+    "normalized_reward_exponent": 0.35,
+    "normalized_cost_exponent": 0.7,
+    "normalized_xp_base": 90,
+    "normalized_xp_linear": 20,
+    "normalized_craft_stone": 180,
+    "normalized_craft_iron": 75,
+    "normalized_craft_limit_per_h": 4,
+    "farm_bench_difficulty": 1.8
+  },
+  "classes": {
+    "sword": {
+      "atk": 24,
+      "hp": 115,
+      "armor": 8,
+      "resist": 5,
+      "period": 1.4
+    },
+    "thunder": {
+      "atk": 21,
+      "hp": 105,
+      "armor": 6,
+      "resist": 9,
+      "period": 1.6
+    },
+    "poison": {
+      "atk": 17,
+      "hp": 115,
+      "armor": 7,
+      "resist": 8,
+      "period": 1.5
+    },
+    "body": {
+      "atk": 14,
+      "hp": 185,
+      "armor": 20,
+      "resist": 9,
+      "period": 1.8
+    },
+    "summon": {
+      "atk": 17,
+      "hp": 115,
+      "armor": 8,
+      "resist": 8,
+      "period": 1.7
+    },
+    "medic": {
+      "atk": 13,
+      "hp": 125,
+      "armor": 8,
+      "resist": 12,
+      "period": 1.65
+    },
+    "array": {
+      "atk": 16,
+      "hp": 120,
+      "armor": 9,
+      "resist": 9,
+      "period": 1.7
+    }
+  }
+}

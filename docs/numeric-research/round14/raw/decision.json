@@ -1,0 +1,10 @@
+{
+  "gates": {
+    "continuous": true,
+    "rescued": true,
+    "fixed": true,
+    "single": true
+  },
+  "local": true,
+  "formal": false
+}

@@ -1,0 +1,2 @@
+# Preserve exact bytes of the frozen CSV, JSON, logs and source files.
+docs/numeric-research/** -text

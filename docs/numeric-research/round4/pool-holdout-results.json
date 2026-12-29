@@ -1,0 +1,38 @@
+[
+  {
+    "pool": "ABDEF",
+    "builds": 20,
+    "pareto_count": 4,
+    "pareto": [
+      "DE",
+      "DF",
+      "EF",
+      "FE"
+    ],
+    "top_share": 0.7777777777777778,
+    "effective": 1.6984332340231805,
+    "best_mean": 103.868891183544,
+    "winners": {
+      "DE": 7.0,
+      "FE": 2.0
+    }
+  },
+  {
+    "pool": "ABCDEFG",
+    "builds": 42,
+    "pareto_count": 4,
+    "pareto": [
+      "DE",
+      "DF",
+      "EF",
+      "FE"
+    ],
+    "top_share": 0.7777777777777778,
+    "effective": 1.6984332340231805,
+    "best_mean": 103.868891183544,
+    "winners": {
+      "DE": 7.0,
+      "FE": 2.0
+    }
+  }
+]

@@ -1,0 +1,364 @@
+{
+  "raw": {
+    "development": {
+      "rows": 20736,
+      "groups": 864,
+      "peak": [
+        3,
+        8
+      ]
+    },
+    "attributes": {
+      "rows": 16896,
+      "groups": 66,
+      "peak": [
+        3,
+        8
+      ]
+    },
+    "mechanisms": {
+      "rows": 15360,
+      "groups": 60,
+      "peak": [
+        3,
+        8
+      ]
+    },
+    "pressure": {
+      "rows": 36864,
+      "groups": 144,
+      "peak": [
+        3,
+        9
+      ]
+    },
+    "dependencies": {
+      "rows": 32768,
+      "groups": 128,
+      "peak": [
+        3,
+        9
+      ]
+    },
+    "qd": {
+      "rows": 34560,
+      "groups": 4320,
+      "peak": [
+        3,
+        8
+      ]
+    },
+    "sensitivity": {
+      "rows": 12096,
+      "groups": 1512,
+      "peak": [
+        3,
+        8
+      ]
+    },
+    "teams": {
+      "rows": 4116,
+      "groups": 4116,
+      "peak": [
+        3,
+        14
+      ]
+    }
+  },
+  "screen": {
+    "0": 343,
+    "1.6": 101,
+    "2.2": 20
+  },
+  "best_efficiency_change": 0.021097650240327948,
+  "battles": 2709406,
+  "wash": {
+    "paid": 328,
+    "useful": 194
+  },
+  "checks": [
+    {
+      "version": "r7-01",
+      "gate": "regression",
+      "value": "11",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "root_proc_cap",
+      "value": "null",
+      "result": "MISSING"
+    },
+    {
+      "version": "r7-01",
+      "gate": "ordinary_min",
+      "value": "1.0",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "ordinary_p50",
+      "value": "16.0",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "mid",
+      "value": "[0.8953450520833334,0.6544596354166666,0.5009765625,0.3741861979166667]",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "max_win_1.6",
+      "value": "{\"win\":0.3741861979166667,\"lo\":0.3719057316809965,\"hi\":0.37646666415233687,\"n\":6144,\"median\":48.261868}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "max_win_2.2",
+      "value": "{\"win\":0.18343098958333334,\"lo\":0.17996536155003617,\"hi\":0.1868966176166305,\"n\":6144,\"median\":56.142728}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "useful_stat.attack",
+      "value": "{\"point\":[\"1\"],\"adjusted\":[]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "useful_stat.hp",
+      "value": "{\"point\":[\"1\"],\"adjusted\":[\"1\"]}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "useful_stat.armor",
+      "value": "{\"point\":[\"1\",\"1.6\"],\"adjusted\":[\"1.6\"]}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "useful_stat.res",
+      "value": "{\"point\":[\"1.6\",\"2.2\"],\"adjusted\":[\"2.2\"]}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "useful_stat.crit",
+      "value": "{\"point\":[],\"adjusted\":[]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "useful_stat.haste",
+      "value": "{\"point\":[],\"adjusted\":[]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "useful_stat.pen",
+      "value": "{\"point\":[\"1\",\"1.6\"],\"adjusted\":[\"1\"]}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "useful_stat.shield",
+      "value": "{\"point\":[],\"adjusted\":[]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "useful_stat.heal",
+      "value": "{\"point\":[\"1.6\"],\"adjusted\":[\"1.6\"]}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "useful_stat.dot",
+      "value": "{\"point\":[\"1\"],\"adjusted\":[\"1\"]}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "useful_stat.summon",
+      "value": "{\"point\":[],\"adjusted\":[]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "useful_mechanism.A",
+      "value": "{\"point\":[],\"adjusted\":[],\"cost\":[]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "useful_mechanism.B",
+      "value": "{\"point\":[\"1.6\",\"2.2\"],\"adjusted\":[\"1.6\",\"2.2\"],\"cost\":[\"1.6\",\"2.2\"]}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "useful_mechanism.D",
+      "value": "{\"point\":[],\"adjusted\":[],\"cost\":[]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "useful_mechanism.E",
+      "value": "{\"point\":[],\"adjusted\":[],\"cost\":[\"1.6\"]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "useful_mechanism.F",
+      "value": "{\"point\":[],\"adjusted\":[],\"cost\":[\"1.6\"]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "all.min_cells",
+      "value": "{}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "all-.max_top_share",
+      "value": "0.16666666666666666",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "all-.max_single_effect_share",
+      "value": "0.8333333333333333",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "all-eligible.max_top_share",
+      "value": "null",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "all-eligible.max_single_effect_share",
+      "value": "null",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "advanced.min_cells",
+      "value": "{\"133\":7,\"233\":1}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "advanced-.max_top_share",
+      "value": "0.2222222222222222",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "advanced-.max_single_effect_share",
+      "value": "0.7777777777777777",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "advanced-eligible.max_top_share",
+      "value": "0.5",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "advanced-eligible.max_single_effect_share",
+      "value": "1.0",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "viable.1.6.other",
+      "value": "{\"cells\":16,\"viable\":{\"DF-True\":4,\"DF-False\":2}}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "viable.1.6.support",
+      "value": "{\"cells\":32,\"viable\":{\"DF-True\":8,\"DF-False\":8,\"EA-True\":4,\"EA-False\":4}}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "viable.2.2.other",
+      "value": "{\"cells\":16,\"viable\":{}}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-01",
+      "gate": "viable.2.2.support",
+      "value": "{\"cells\":32,\"viable\":{\"DF-True\":3}}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "two_neighborhoods",
+      "value": "0.021097650240327948",
+      "result": "MISSING"
+    },
+    {
+      "version": "r7-01",
+      "gate": "ledger",
+      "value": "2709406",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "first_item",
+      "value": "38.519198",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "craft_or_enhance_funded",
+      "value": "11.406408",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "wash_funded",
+      "value": "11.406408",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "low_two",
+      "value": "[28687.981948,71882.660809]",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "four_pity",
+      "value": "null",
+      "result": "MISSING"
+    },
+    {
+      "version": "r7-01",
+      "gate": "seven_day_paths",
+      "value": "12",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "90d_primary",
+      "value": "10",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-01",
+      "gate": "wash_useful_per_payment",
+      "value": "{\"paid\":328,\"useful\":194}",
+      "result": "FAIL"
+    }
+  ],
+  "freeze": false
+}

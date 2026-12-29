@@ -1,0 +1,149 @@
+{
+  "collection": [
+    {
+      "level": 1,
+      "stress": false,
+      "samples": 1000,
+      "mean_drops": 488.347,
+      "p50_drops": 481,
+      "p90_drops": 721,
+      "max_drops": 1040,
+      "p90_hours_at_50_items_h": 14.42,
+      "hard_max_drops": 1040,
+      "mean_guarantees": 1.073
+    },
+    {
+      "level": 1,
+      "stress": true,
+      "samples": 1000,
+      "mean_drops": 572.899,
+      "p50_drops": 561,
+      "p90_drops": 791,
+      "max_drops": 1040,
+      "p90_hours_at_50_items_h": 15.82,
+      "hard_max_drops": 1040,
+      "mean_guarantees": 1.428
+    },
+    {
+      "level": 150,
+      "stress": false,
+      "samples": 1000,
+      "mean_drops": 359.396,
+      "p50_drops": 350,
+      "p90_drops": 545,
+      "max_drops": 887,
+      "p90_hours_at_50_items_h": 10.9,
+      "hard_max_drops": 1040,
+      "mean_guarantees": 0.508
+    },
+    {
+      "level": 150,
+      "stress": true,
+      "samples": 1000,
+      "mean_drops": 434.847,
+      "p50_drops": 414,
+      "p90_drops": 667,
+      "max_drops": 1040,
+      "p90_hours_at_50_items_h": 13.34,
+      "hard_max_drops": 1040,
+      "mean_guarantees": 0.791
+    },
+    {
+      "level": 450,
+      "stress": false,
+      "samples": 1000,
+      "mean_drops": 316.765,
+      "p50_drops": 298,
+      "p90_drops": 501,
+      "max_drops": 932,
+      "p90_hours_at_50_items_h": 10.02,
+      "hard_max_drops": 1040,
+      "mean_guarantees": 0.352
+    },
+    {
+      "level": 450,
+      "stress": true,
+      "samples": 1000,
+      "mean_drops": 388.749,
+      "p50_drops": 383,
+      "p90_drops": 574,
+      "max_drops": 876,
+      "p90_hours_at_50_items_h": 11.48,
+      "hard_max_drops": 1040,
+      "mean_guarantees": 0.593
+    }
+  ],
+  "set_pairs": 784,
+  "by_role": [
+    {
+      "role": "sword",
+      "n": 112,
+      "scatter_win": 0.8571428571428571,
+      "match_win": 0.8660714285714286,
+      "win_delta": 0.008928571428571428,
+      "enemy_hp_delta": -0.003548730171772042,
+      "paired_wins_both": 96,
+      "paired_time_delta_mean_both_win": -1.4947916666666667
+    },
+    {
+      "role": "thunder",
+      "n": 112,
+      "scatter_win": 1,
+      "match_win": 1,
+      "win_delta": 0,
+      "enemy_hp_delta": 0.0,
+      "paired_wins_both": 112,
+      "paired_time_delta_mean_both_win": 1.9776785714285714
+    },
+    {
+      "role": "poison",
+      "n": 112,
+      "scatter_win": 1,
+      "match_win": 1,
+      "win_delta": 0,
+      "enemy_hp_delta": 0.0,
+      "paired_wins_both": 112,
+      "paired_time_delta_mean_both_win": -0.7410714285714286
+    },
+    {
+      "role": "body",
+      "n": 112,
+      "scatter_win": 0.9017857142857143,
+      "match_win": 0.9910714285714286,
+      "win_delta": 0.08928571428571429,
+      "enemy_hp_delta": -0.0032608300445866713,
+      "paired_wins_both": 101,
+      "paired_time_delta_mean_both_win": -2.267326732673267
+    },
+    {
+      "role": "summon",
+      "n": 112,
+      "scatter_win": 1,
+      "match_win": 1,
+      "win_delta": 0,
+      "enemy_hp_delta": 0.0,
+      "paired_wins_both": 112,
+      "paired_time_delta_mean_both_win": -0.07589285714285714
+    },
+    {
+      "role": "medic",
+      "n": 112,
+      "scatter_win": 0.9732142857142857,
+      "match_win": 0.9732142857142857,
+      "win_delta": 0,
+      "enemy_hp_delta": 0.0,
+      "paired_wins_both": 109,
+      "paired_time_delta_mean_both_win": -0.0779816513761468
+    },
+    {
+      "role": "array",
+      "n": 112,
+      "scatter_win": 1,
+      "match_win": 1,
+      "win_delta": 0,
+      "enemy_hp_delta": 0.0,
+      "paired_wins_both": 112,
+      "paired_time_delta_mean_both_win": -0.41517857142857145
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "gates": {
+    "L": true,
+    "T": true,
+    "H": true,
+    "guard": true
+  },
+  "next": true,
+  "formal": false
+}

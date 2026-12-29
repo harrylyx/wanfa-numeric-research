@@ -1,0 +1,50 @@
+test_all_spends (test_r10.Checks.test_all_spends) ... ok
+test_bounded_opportunities (test_r10.Checks.test_bounded_opportunities) ... ok
+test_brute_pressure (test_r10.Checks.test_brute_pressure) ... ok
+test_drop_rate (test_r10.Checks.test_drop_rate) ... ok
+test_healing_debits (test_r10.Checks.test_healing_debits) ... ok
+test_independent_timing (test_r10.Checks.test_independent_timing) ... ok
+test_invalid_gear (test_r10.Checks.test_invalid_gear) ... FAIL
+test_level (test_r10.Checks.test_level) ... ok
+test_milestones (test_r10.Checks.test_milestones) ... ok
+test_no_duplicate_actor (test_r10.Checks.test_no_duplicate_actor) ... ok
+test_raw (test_r10.Checks.test_raw) ... ok
+test_registered (test_r10.Checks.test_registered) ... ok
+test_simultaneous (test_r10.Checks.test_simultaneous) ... ok
+test_transfer (test_r10.Checks.test_transfer) ... ok
+test_trigger_arms (test_r10.Checks.test_trigger_arms) ... ok
+
+======================================================================
+FAIL: test_invalid_gear (test_r10.Checks.test_invalid_gear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "round10/test_r10.py", line 68, in test_invalid_gear
+    self.assertEqual(build(items), build(tuple(reversed(items))))
+AssertionError: Tuples differ: ((Act[248 chars]1, h=0.0), period=2000, node='', rank=0)), 0.10079999999999999) != ((Act[248 chars]1, h=0.0), period=2000, node='', rank=0)), 0.1008)
+
+First differing element 1:
+0.10079999999999999
+0.1008
+
+  ((Actor(uid=0,
+          base=Shares(a=1.219504, v=1.079696, p=0.1, q=0.1, h=0.0),
+          period=1500,
+          node='M',
+          rank=4),
+    Actor(uid=1,
+          base=Shares(a=1.1, v=0.72, p=0.09, q=0.09, h=0.0),
+          period=1800,
+          node='',
+          rank=0),
+    Actor(uid=2,
+          base=Shares(a=0.9, v=0.88, p=0.11, q=0.11, h=0.0),
+          period=2000,
+          node='',
+          rank=0)),
+-  0.10079999999999999)
++  0.1008)
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.189s
+
+FAILED (failures=1)

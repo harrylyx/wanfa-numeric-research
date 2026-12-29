@@ -1,0 +1,13 @@
+panel,id,front,max_incoming
+base,14,-0,20.0
+base,113,S2,21.5
+base,140,S4,23.0
+lag,14,-0,16.75
+lag,113,S2,18.0
+lag,140,S4,19.0
+high,14,-0,20.0
+high,113,S2,21.5
+high,140,S4,23.0
+both,14,-0,16.75
+both,113,S2,18.0
+both,140,S4,19.0

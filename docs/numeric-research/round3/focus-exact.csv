@@ -1,0 +1,3 @@
+stress,per_item_target_prob,theory_mean,theory_p50,theory_p90,theory_max,sim_mean,sim_p50,sim_p90,sim_max,guaranteed_fraction,samples
+False,0.018958333333333337,50.280121034446914,37,121,160,50.9272,37,123,160,0.0502,5000
+True,0.014218750000000004,63.21709090347057,49,160,160,64.3562,50,160,160,0.1074,5000

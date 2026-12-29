@@ -1,0 +1,3 @@
+90d candidate replay same ledger hash 2708537279 wins 283785 cold 62206
+batches 411 page50 median ms 0.3114999271929264 P90 0.4481249488890171 compressed payload 2121556 metadata 132209
+summary scan ms 0.21699978969991207 {'0': 22547, '1': 18571, '2': 14330, '3': 5286, '4': 1472}

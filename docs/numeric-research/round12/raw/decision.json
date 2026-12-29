@@ -1,0 +1,14 @@
+{
+  "formal": false,
+  "dev": true,
+  "worlds": 24,
+  "blocked": [
+    6912003,
+    6912006,
+    6912010,
+    6912013,
+    6912014,
+    6912019
+  ],
+  "structural": false
+}

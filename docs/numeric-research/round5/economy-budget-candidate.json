@@ -1,0 +1,11 @@
+{
+ "version":"r3-source-budget-plus-inherit",
+ "derived_from":"8h suggested 2x forge or inheritance + 2x enhance + 2x reforge; no mandatory spending. At floor1 credited120 wins/h x .50 stone=60/h, .08 iron=9.6/h, .06 essence=7.2/h. Approx 50 drops/h x .95 salvage x 1.72 iron x .075=6.13 iron/h; essence ~13.36/h. Totals ~60 stone / 15.73 iron / 20.56 essence per eligible hour, matching illustrative operation costs 500 stone/128 iron/160 essence per8h (~62.5/16/20 per hour), before depth/speed rewards.",
+ "overrides":{"stone_per_win":0.5,"iron_per_win":0.08,"essence_per_win":0.06},
+ "salvage_credit":0.075,
+ "tutorial_reward_floor":1,
+ "tutorial_reward_description":"earned once on first actual victory, covers one early forge/enhance/reforge tutorial; explicit source distinct from recurring material output",
+ "inherit_level_lag_min":3,
+ "inherit_price_ratio":"1+0.1*log1p(lag)",
+ "inherit_rules":"same equipped item ID, no duplicate or new reward; preserves physical slot, quality, affixes, effect or set, enhancement and lock. Reprice by floor, output lv=floor, cost from stone & iron. Eligible matching special/set or tier5 affix, positive score delta>=5%; optional alternative to random forge."
+}

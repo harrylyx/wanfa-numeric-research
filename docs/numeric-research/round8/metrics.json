@@ -1,0 +1,33 @@
+{
+  "variant": "W",
+  "cfg": [
+    0.96,
+    0.78
+  ],
+  "loss": 2.5286360677083333,
+  "difficulty": 1.2308300781250001,
+  "gap": 0.8356119791666666,
+  "attributes": [
+    "attack",
+    "dot",
+    "hp",
+    "res",
+    "shield",
+    "summon"
+  ],
+  "gain": [
+    "B",
+    "D",
+    "E",
+    "F"
+  ],
+  "cost": [
+    "A",
+    "B",
+    "F"
+  ],
+  "effects": [
+    "B",
+    "F"
+  ]
+}

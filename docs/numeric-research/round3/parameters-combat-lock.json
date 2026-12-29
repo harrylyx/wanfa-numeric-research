@@ -1,0 +1,209 @@
+{
+  "version": "r3-structural-candidate",
+  "scale": {
+    "a": 0.025,
+    "b": 0.65,
+    "k": 35
+  },
+  "battle": {
+    "dt": 0.5,
+    "limit": 70,
+    "rest": 3,
+    "guard_hp_fraction": 0.1,
+    "guard_threshold": 0.36,
+    "guard_heal": 0.05,
+    "guard_mitigation": 0.72,
+    "ward_cap": 0.5,
+    "root_proc_cap": 3,
+    "tick_events_cap": 128,
+    "damage_variance": 0.08
+  },
+  "ordinary": {
+    "hp_scale": 1.75,
+    "pressure": 0.72,
+    "sweep": 0.22
+  },
+  "challenge_grid": {
+    "hp_scale": [
+      3.0,
+      3.75,
+      4.5
+    ],
+    "pressure": [
+      1.2,
+      1.55,
+      1.9
+    ],
+    "sweep": [
+      0.85,
+      1.35,
+      1.85
+    ],
+    "sustain_cost": [
+      0,
+      0.45
+    ]
+  },
+  "gear": {
+    "budget_by_slot": [
+      12,
+      12,
+      9,
+      9,
+      9,
+      9
+    ],
+    "quality_mult": [
+      1,
+      1.15,
+      1.3,
+      1.42,
+      1.55
+    ],
+    "affix_counts": [
+      1,
+      2,
+      3,
+      3,
+      4
+    ],
+    "mechanic_reserve": [
+      0,
+      0,
+      0,
+      0.18,
+      0.24
+    ],
+    "tier_values": [
+      0.62,
+      0.72,
+      0.82,
+      0.91,
+      1
+    ],
+    "tier_probs": [
+      0.36,
+      0.29,
+      0.2,
+      0.11,
+      0.04
+    ],
+    "base_quality_probs": [
+      0.52,
+      0.3,
+      0.13,
+      0.04,
+      0.01
+    ],
+    "boss_quality_probs": [
+      0.25,
+      0.37,
+      0.25,
+      0.1,
+      0.03
+    ],
+    "drop_probability": 0.62,
+    "enhance_a": 0.15
+  },
+  "economy": {
+    "stone_per_win": 5,
+    "iron_per_win": 1.35,
+    "essence_per_win": 0.65,
+    "xp_per_win": 6,
+    "reward_exponent": 0.35,
+    "cost_exponent": 0.6,
+    "craft_stone": 45,
+    "craft_iron": 15,
+    "enhance_essence": 12,
+    "reforge_stone": 24,
+    "reforge_essence": 18,
+    "xp_base": 60,
+    "xp_linear": 12,
+    "offline_cap_hours": 8,
+    "salvage_iron": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "salvage_essence": [
+      2,
+      4,
+      7,
+      11,
+      16
+    ],
+    "companion_token_win": 800,
+    "pet_token_win": 1200,
+    "companion_first_boss_tokens": 1,
+    "pet_first_boss_tokens": 1
+  },
+  "gacha": {
+    "companion": {
+      "base": 0.04,
+      "soft_start": 17,
+      "slope": 0.06,
+      "hard": 30,
+      "target": 0.5
+    },
+    "pet": {
+      "base": 0.06,
+      "soft_start": 12,
+      "slope": 0.08,
+      "hard": 24,
+      "target": 0.5
+    }
+  },
+  "classes": {
+    "sword": {
+      "atk": 24,
+      "hp": 130,
+      "armor": 8,
+      "res": 6,
+      "period": 1.5
+    },
+    "thunder": {
+      "atk": 22,
+      "hp": 130,
+      "armor": 6,
+      "res": 9,
+      "period": 1.5
+    },
+    "poison": {
+      "atk": 18,
+      "hp": 134,
+      "armor": 7,
+      "res": 9,
+      "period": 1.5
+    },
+    "body": {
+      "atk": 15,
+      "hp": 175,
+      "armor": 18,
+      "res": 10,
+      "period": 2
+    },
+    "summon": {
+      "atk": 19,
+      "hp": 132,
+      "armor": 8,
+      "res": 8,
+      "period": 1.5
+    },
+    "medic": {
+      "atk": 15,
+      "hp": 138,
+      "armor": 8,
+      "res": 12,
+      "period": 2
+    },
+    "array": {
+      "atk": 17,
+      "hp": 135,
+      "armor": 9,
+      "res": 9,
+      "period": 1.5
+    }
+  }
+}

@@ -1,0 +1,42 @@
+--- battle.py	2026-12-29 12:41:42
++++ strict/battle.py	2026-12-29 12:49:48
+@@ -441,16 +441,17 @@
+                 i = front
+             # Body still intercepts the primary hit. Other living members share 30%
+             # via the same public formation rule, without cloning incoming damage.
++            # Explicit budget for this enemy action. The primary damage is the root.
++            # Priority is formation shares, disease, then reactive damage.
++            derived = []
+             if living > 1:
+                 others = [b for b in range(3) if b != i and hp[b] > 0]
+                 for b in others:
++                    derived.append(("share", b))
+                     incoming(
+                         b, atk[j] * 0.30 / len(others), typ == "magic", addr + 32 * b
+                     )
+                 incoming(i, 0.70 * atk[j], typ == "magic", addr + 32 * i)
+-                children = max(
+-                    children, len(others) + int(typ == "sick" and n % 3 == 0)
+-                )
+             else:
+                 incoming(i, atk[j], typ == "magic", addr + 32 * i)
+             if typ == "sick" and n % 3 == 0 and hp[i]:
+@@ -459,9 +460,16 @@
+                     ill.append((i, t + 5 * U, 0.22 * atk[j], addr + 256 + 32 * i))
+                     events += 1
+                 curse[i] = t + 5 * U
++                derived.append(("disease", i))
+             if hp[i] and party[i].role == 3:
+-                strike(i, j, 0.18 * party[i].atk, 0, addr + 512 + 32 * i)
+-                children = max(children, 1)
++                if len(derived) < 3:
++                    derived.append(("reflect", i))
++                    strike(i, j, 0.18 * party[i].atk, 0, addr + 512 + 32 * i)
++                elif trace is not None:
++                    trace.append((t, "blocked_reflect", addr, i))
++            children = max(children, len(derived))
++            if trace is not None:
++                trace.append((t, "enemy_root", addr, i, tuple(derived)))
+         if pets == t and remaining and living:
+             pets += 4 * U
+             events += 1

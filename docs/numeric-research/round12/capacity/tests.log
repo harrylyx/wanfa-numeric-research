@@ -1,0 +1,17 @@
+test_capacity (test_core.Core.test_capacity) ... ok
+test_cheap (test_core.Core.test_cheap) ... ok
+test_conserve (test_core.Core.test_conserve) ... ok
+test_locks (test_core.Core.test_locks) ... ok
+test_no_borrow (test_core.Core.test_no_borrow) ... ok
+test_no_duplicate (test_core.Core.test_no_duplicate) ... ok
+test_old_failure (test_core.Core.test_old_failure) ... ok
+test_original (test_core.Core.test_original) ... ok
+test_payment (test_core.Core.test_payment) ... ok
+test_pulse (test_core.Core.test_pulse) ... ok
+test_r11 (test_core.Core.test_r11) ... ok
+test_replay (test_core.Core.test_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.056s
+
+OK

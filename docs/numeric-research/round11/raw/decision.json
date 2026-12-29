@@ -1,0 +1,22 @@
+{
+  "picks": 256,
+  "essential_for_no_death": [
+    [
+      "old",
+      "S"
+    ],
+    [
+      "linked",
+      "S"
+    ]
+  ],
+  "old_item_cost_mismatch": [
+    "M",
+    "K",
+    "S"
+  ],
+  "approved": false,
+  "profession": false,
+  "economy": false,
+  "formal_holdout": false
+}

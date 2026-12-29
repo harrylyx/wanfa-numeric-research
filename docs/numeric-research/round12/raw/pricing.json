@@ -1,0 +1,20 @@
+{
+  "checked_upgrades": 4320,
+  "old_K": {
+    "level": 1700,
+    "item": 1,
+    "code": "K4",
+    "fee": 0.0019605409227669143,
+    "power": 0.01555984859338821,
+    "before_ms": 18000,
+    "before_win": 1,
+    "after_ms": 37500,
+    "after_win": 1,
+    "alive": 3,
+    "trigger": [
+      25,
+      20,
+      18
+    ]
+  }
+}

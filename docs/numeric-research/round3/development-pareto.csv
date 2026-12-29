@@ -1,0 +1,3 @@
+candidate,hp_scale,pressure,sweep,sustain_cost,mean_win,middle_fraction,best_no_support_enemy_count,best_support_enemy_count,distinct_enemy_winners,mechanisms_guard_advantage,damage_universal,win_duration_p50,max_events,max_procs,loss_0,loss_1,loss_2,loss_3,loss_4,loss_5,loss_6,loss_total
+52,4.5,1.9,1.85,0,0.6273148148148148,0.09722222222222222,6,6,3,6,False,43.0,9,3,0,0.10277777777777779,0.0,0.0,0.0,0.0,0,0.10277777777777779
+53,4.5,1.9,1.85,0.45,0.625,0.09722222222222222,6,6,3,6,False,43.0,9,3,0,0.10277777777777779,0.0,0.0,0.0,0.0,0,0.10277777777777779

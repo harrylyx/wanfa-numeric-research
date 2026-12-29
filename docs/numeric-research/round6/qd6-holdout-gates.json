@@ -1,0 +1,67 @@
+{
+  "reason": "first high-quality all four-set QD ceiling. New development screen, not prior holdout, hold same nominal q4/q3 budget but allocate between mechanisms and raw numerical scatter. Evaluate higher shared challenge pressure and actual distinct guard action proportion/HP/support/proc as descriptive metrics.",
+  "partition": "heldout",
+  "candidates": [
+    "C1_heal"
+  ],
+  "teams": [
+    [
+      "thunder",
+      "medic",
+      "summon"
+    ],
+    [
+      "array",
+      "body",
+      "sword"
+    ],
+    [
+      "poison",
+      "thunder",
+      "medic"
+    ]
+  ],
+  "enemy": [
+    "melee",
+    "healer",
+    "purge_flank"
+  ],
+  "pressure": [
+    1.3,
+    1.6
+  ],
+  "seed": [
+    58001,
+    58002,
+    58003,
+    58004
+  ],
+  "mechanism_pool": "ABDEF",
+  "profiles": [
+    "offense",
+    "defense",
+    "sustain",
+    "trigger"
+  ],
+  "forms": [
+    "legend",
+    "two",
+    "four"
+  ],
+  "survival_bins": [
+    0.45,
+    0.7,
+    0.9
+  ],
+  "support_bins": [
+    0.2,
+    1,
+    3
+  ],
+  "proc_bins": [
+    0.1,
+    0.3,
+    0.6
+  ],
+  "min_win": 0.5
+}

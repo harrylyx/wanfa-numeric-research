@@ -1,0 +1,13 @@
+policy,op,rejected,paid,useful,first_single
+active,enhance,9,5,5,True
+active,inherit,9,4,4,True
+active,wash,13,1,1,True
+low,enhance,11,3,3,True
+low,inherit,9,5,5,True
+low,wash,13,1,1,True
+alternate,enhance,11,3,3,True
+alternate,inherit,8,6,6,True
+alternate,wash,14,0,0,
+enhance,enhance,24,4,3,True
+enhance,inherit,9,5,5,True
+enhance,wash,13,1,1,True

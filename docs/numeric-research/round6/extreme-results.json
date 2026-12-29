@@ -1,0 +1,40 @@
+[
+  {
+    "lv": 1,
+    "anchor": 1,
+    "gear_lv": 1,
+    "status": "exact_required"
+  },
+  {
+    "lv": 1,
+    "anchor": 1000000000,
+    "gear_lv": 1,
+    "status": "proven_no_kill",
+    "reason": "upper bound on all event damage below smallest enemy HP; no clear possible",
+    "max_log_damage": -24999985.63010419,
+    "min_log_foe": 6.827087375914682
+  },
+  {
+    "lv": 1000000000,
+    "anchor": 1,
+    "gear_lv": 1,
+    "status": "proven_win",
+    "duration": 0.8999999999999999,
+    "reason": "all first direct hits exceed any foe HP before first incoming action",
+    "min_log_hit": 25000011.456230078,
+    "max_log_foe": 6.827087375914682
+  },
+  {
+    "lv": 1,
+    "anchor": 1000000000,
+    "gear_lv": 1000000000,
+    "status": "unsupported_large_gap",
+    "reason": "mixed/ambiguous large relative levels; require extended representation, no result invented"
+  },
+  {
+    "lv": 1000000000,
+    "anchor": 1000000000,
+    "gear_lv": 1000000000,
+    "status": "exact_required"
+  }
+]

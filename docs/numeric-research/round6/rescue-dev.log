@@ -1,0 +1,8 @@
+1.6 False True win 0.8333333333333334 viable cells 19 heal actions 9.583333333333334 win per hour 69.12401542118943
+1.6 False False win 0.6944444444444444 viable cells 27 heal actions 4.96875 win per hour 66.32881486993514
+1.6 True True win 0.8854166666666666 viable cells 22 heal actions 13.145833333333334 win per hour 68.68101426587535
+1.6 True False win 0.7708333333333334 viable cells 28 heal actions 12.256944444444445 win per hour 70.85104948540184
+2.2 False True win 0.5364583333333334 viable cells 13 heal actions 12.890625 win per hour 43.55276321535377
+2.2 False False win 0.0763888888888889 viable cells 1 heal actions 4.368055555555555 win per hour 8.20932386770417
+2.2 True True win 0.5416666666666666 viable cells 13 heal actions 17.270833333333332 win per hour 41.38966083672312
+2.2 True False win 0.5798611111111112 viable cells 22 heal actions 18.38888888888889 win per hour 46.812207081004345

@@ -1,0 +1,7 @@
+{
+  "economy": {
+    "cohorts": 180,
+    "snapshots": 900,
+    "all_ledger_checks_pass": true
+  }
+}

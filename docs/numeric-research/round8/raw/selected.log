@@ -1,0 +1,38 @@
+test_b (regression.Test.test_b) ... ok
+test_budget (regression.Test.test_budget) ... ok
+test_capacity (regression.Test.test_capacity) ... ok
+test_extreme (regression.Test.test_extreme) ... ok
+test_haste (regression.Test.test_haste) ... ok
+test_pending_resume (regression.Test.test_pending_resume) ... ok
+test_pity (regression.Test.test_pity) ... ok
+test_reference_dedup (regression.Test.test_reference_dedup) ... ok
+test_reload (regression.Test.test_reload) ... ok
+test_time (regression.Test.test_time) ... ok
+test_transaction (regression.Test.test_transaction) ... ok
+test_24h_single_and_sliced (edges.Edges.test_24h_single_and_sliced) ... ok
+test_all_level_entrypoints (edges.Edges.test_all_level_entrypoints) ... ok
+test_drop_probability (edges.Edges.test_drop_probability) ... ok
+test_duplicate_and_independent (edges.Edges.test_duplicate_and_independent) ... ok
+test_immutable_replay_and_rng (edges.Edges.test_immutable_replay_and_rng) ... ok
+test_lock_and_cas (edges.Edges.test_lock_and_cas) ... ok
+test_old_rules_rejected (edges.Edges.test_old_rules_rejected) ... ok
+test_pity_without_luck (edges.Edges.test_pity_without_luck) ... ok
+test_real_retry_rollback_pause (edges.Edges.test_real_retry_rollback_pause) ... ok
+test_actual_worst_case_four (acceptance.Acceptance.test_actual_worst_case_four) ... ok
+test_legacy_b_transfer (acceptance.Acceptance.test_legacy_b_transfer) ... ok
+test_legal_affix_rolls (acceptance.Acceptance.test_legal_affix_rolls) ... ok
+test_protected_recovery (acceptance.Acceptance.test_protected_recovery) ... ok
+test_warning_and_rest (acceptance.Acceptance.test_warning_and_rest) ... ok
+test_conflict (hard.Hard.test_conflict) ... ok
+test_full_tree (hard.Hard.test_full_tree) ... ok
+test_many_interruptions (hard.Hard.test_many_interruptions) ... ok
+test_root (hard.Hard.test_root) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 5.128s
+
+OK
+haste 5.466415176277795 0 256
+haste 3.766710116593836 0 256
+time 900 3 Counter({'battles': 75, 'wins': 75, 'farm': 72, 'drops': 11, 'push': 3}) a57c988b0af0f9706c0f3c819aa6dae94e8125269e3621ccb9e70b3d9cb34f91
+time 28800 19 Counter({'battles': 2297, 'wins': 2276, 'farm': 2257, 'drops': 494, 'push': 40}) 95798afd8739e0d95b25752725376a31b6c3ca0b62fdca828b13587afc5953d8

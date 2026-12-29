@@ -1,0 +1,10 @@
+{
+  "transfer": {
+    "held_out_teams": 31,
+    "held_out_seeds": 8,
+    "battles": 9920,
+    "paired_upgrade_trials": 744,
+    "upgrade_win_delta": 0.006720430107526882,
+    "upgrade_enemy_hp_delta": -0.010174348069171576
+  }
+}

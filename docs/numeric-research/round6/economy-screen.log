@@ -1,0 +1,17 @@
+completed pure_idle 47001 floor 1 items 44053 elapsed 3.4
+completed pure_idle 47002 floor 1 items 44158 elapsed 6.0
+completed pure_idle 47003 floor 1 items 43804 elapsed 8.7
+completed pure_idle 47004 floor 1 items 43965 elapsed 11.3
+completed collector 47001 floor 339 items 40505 elapsed 14.7
+completed collector 47002 floor 324 items 40171 elapsed 17.5
+completed collector 47003 floor 354 items 40199 elapsed 20.3
+completed collector 47004 floor 359 items 40344 elapsed 23.1
+completed active 47001 floor 479 items 80451 elapsed 29.4
+completed active 47002 floor 479 items 80383 elapsed 34.9
+completed active 47003 floor 459 items 79985 elapsed 40.4
+completed active 47004 floor 479 items 80460 elapsed 46.0
+completed low_luck_stress 47001 floor 484 items 60448 elapsed 51.7
+completed low_luck_stress 47002 floor 479 items 60702 elapsed 56.8
+completed low_luck_stress 47003 floor 474 items 60158 elapsed 62.0
+completed low_luck_stress 47004 floor 479 items 60011 elapsed 67.2
+DONE 96 224 67.22

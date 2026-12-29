@@ -1,0 +1,12 @@
+groups,max_children,max_events,n,name,rows
+546,3,12,12,dev-S-paired,6552
+546,3,12,12,dev-T-paired,6552
+546,3,12,12,dev-W-paired,6552
+84,3,12,256,allocation,21504
+546,3,11,256,paired,139776
+4116,3,15,1,teams,4116
+5760,3,10,8,qd,46080
+224,3,10,256,dependencies,57344
+336,3,9,256,roles,86016
+44,3,8,256,winner-check,11264
+192,3,9,256,owned,49152

@@ -1,0 +1,17 @@
+{
+  "conversion": {
+    "hp": 1.25,
+    "armor": 1.25,
+    "res": 1.25,
+    "shield": 1.25,
+    "haste": 1.15
+  },
+  "special": {
+    "dot_point": 2.625,
+    "summon_point": 2.625,
+    "heal_point": 2.835,
+    "flat_pen_point": 3.1500000000000004,
+    "crit_k": 12,
+    "crit_multiplier": 1.9425000000000001
+  }
+}

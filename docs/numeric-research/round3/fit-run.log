@@ -1,0 +1,134 @@
+{
+  "candidate": 52,
+  "params": {
+    "hp_scale": 4.5,
+    "pressure": 1.9,
+    "sweep": 1.85,
+    "sustain_cost": 0
+  },
+  "development": {
+    "mean_win": 0.6273148148148148,
+    "middle_fraction": 0.09722222222222222,
+    "best_no_support_enemy_count": 6,
+    "best_support_enemy_count": 6,
+    "distinct_enemy_winners": 3,
+    "mechanisms_guard_advantage": 6,
+    "damage_universal": false,
+    "win_duration_p50": 43.0,
+    "max_events": 9,
+    "max_procs": 3
+  },
+  "development_losses": [
+    0,
+    0.10277777777777779,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0
+  ],
+  "ordinary_dev": {
+    "mean_win": 1,
+    "middle_fraction": 0,
+    "best_no_support_enemy_count": 6,
+    "best_support_enemy_count": 6,
+    "distinct_enemy_winners": 1,
+    "mechanisms_guard_advantage": 0,
+    "damage_universal": true,
+    "win_duration_p50": 14.5,
+    "max_events": 8,
+    "max_procs": 3
+  },
+  "dev_battles": 23328,
+  "pareto_size": 2,
+  "gates_sha256": "97ecc83edddfb7f4a2917cb2cb834213f609a49c045d786812a04775324c7a24",
+  "parameters_sha256": "7b6c6b9785f83528724782db71c4f2641a8013dd0aecaaed351a141c5edc0702"
+}
+{
+  "challenge": {
+    "mean_win": 0.7044930875576036,
+    "middle_fraction": 0.07373271889400922,
+    "best_no_support_enemy_count": 7,
+    "best_support_enemy_count": 7,
+    "distinct_enemy_winners": 4,
+    "mechanisms_guard_advantage": 7,
+    "damage_universal": false,
+    "win_duration_p50": 46.0,
+    "max_events": 12,
+    "max_procs": 3
+  },
+  "challenge_losses": [
+    0,
+    0.12626728110599078,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0
+  ],
+  "ordinary": {
+    "mean_win": 1,
+    "middle_fraction": 0,
+    "best_no_support_enemy_count": 7,
+    "best_support_enemy_count": 7,
+    "distinct_enemy_winners": 4,
+    "mechanisms_guard_advantage": 0,
+    "damage_universal": true,
+    "win_duration_p50": 16.0,
+    "max_events": 11,
+    "max_procs": 3
+  },
+  "ordinary_pass": true,
+  "challenge_battles": 10416,
+  "ordinary_battles": 10416,
+  "repeated_battles": 1008,
+  "low_quality_battles": 1008,
+  "low_quality_mean_win": 1,
+  "unseen_enemy_mean_win": 0.6458333333333334,
+  "locked": {
+    "candidate": 52,
+    "params": {
+      "hp_scale": 4.5,
+      "pressure": 1.9,
+      "sweep": 1.85,
+      "sustain_cost": 0
+    },
+    "development": {
+      "mean_win": 0.6273148148148148,
+      "middle_fraction": 0.09722222222222222,
+      "best_no_support_enemy_count": 6,
+      "best_support_enemy_count": 6,
+      "distinct_enemy_winners": 3,
+      "mechanisms_guard_advantage": 6,
+      "damage_universal": false,
+      "win_duration_p50": 43.0,
+      "max_events": 9,
+      "max_procs": 3
+    },
+    "development_losses": [
+      0,
+      0.10277777777777779,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0
+    ],
+    "ordinary_dev": {
+      "mean_win": 1,
+      "middle_fraction": 0,
+      "best_no_support_enemy_count": 6,
+      "best_support_enemy_count": 6,
+      "distinct_enemy_winners": 1,
+      "mechanisms_guard_advantage": 0,
+      "damage_universal": true,
+      "win_duration_p50": 14.5,
+      "max_events": 8,
+      "max_procs": 3
+    },
+    "dev_battles": 23328,
+    "pareto_size": 2,
+    "gates_sha256": "97ecc83edddfb7f4a2917cb2cb834213f609a49c045d786812a04775324c7a24",
+    "parameters_sha256": "7b6c6b9785f83528724782db71c4f2641a8013dd0aecaaed351a141c5edc0702"
+  }
+}

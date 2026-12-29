@@ -1,0 +1,9 @@
+{
+  "melee": 3.75,
+  "pack": 3.5,
+  "tank": 3.5,
+  "healer": 2.0,
+  "burst": 2.75,
+  "magic": 2.75,
+  "poison_resist": 3.25
+}

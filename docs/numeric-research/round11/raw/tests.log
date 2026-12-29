@@ -1,0 +1,16 @@
+test_collapse (test_structure.Integrity.test_collapse) ... ok
+test_gear (test_structure.Integrity.test_gear) ... ok
+test_invalid_identity (test_structure.Integrity.test_invalid_identity) ... ok
+test_local_k (test_structure.Integrity.test_local_k) ... ok
+test_local_s (test_structure.Integrity.test_local_s) ... ok
+test_pressure (test_structure.Integrity.test_pressure) ... ok
+test_prior (test_structure.Integrity.test_prior) ... ok
+test_reference (test_structure.Integrity.test_reference) ... ok
+test_same_loadout (test_structure.Integrity.test_same_loadout) ... ok
+test_sync (test_structure.Integrity.test_sync) ... ok
+test_totals (test_structure.Integrity.test_totals) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.792s
+
+OK

@@ -1,0 +1,158 @@
+{
+  "version": "wanfa-r6-c1heal-rescue-candidate",
+  "status": "research_candidate_for_review_not_production_approved",
+  "math": {
+    "conversion": {
+      "hp": 1.25,
+      "armor": 1.25,
+      "res": 1.25,
+      "shield": 1.25,
+      "haste": 1.15
+    },
+    "special": {
+      "dot_point": 2.625,
+      "summon_point": 2.625,
+      "heal_point": 2.835,
+      "flat_pen_point": 3.1500000000000004,
+      "crit_k": 12,
+      "crit_multiplier": 1.9425000000000001
+    }
+  },
+  "battle": {
+    "clock": "event_clock",
+    "generic_effect_pool": {
+      "A": "echo",
+      "B": "fracture",
+      "D": "mirror",
+      "E": "hollow",
+      "F": "lifeline"
+    },
+    "ordinary": {
+      "hp_scale": 1.75,
+      "pressure": 0.72,
+      "sweep": 0.22
+    },
+    "challenge": {
+      "hp_scale": 4.5,
+      "pressure": 1.9,
+      "sweep": 1.85,
+      "sustain_cost": 0
+    },
+    "modes": {
+      "freeze_after_highpressure_dev_before_holdout": true,
+      "ordinary": {
+        "params": "parameters.json ordinary",
+        "goal": "挂机刷装备，稳定高胜，小额持续收益"
+      },
+      "challenge": {
+        "base_pressure_multiplier": 1.0,
+        "advanced_optional": 1.6,
+        "goal": "每层普通首领/进阶挑战，允许强队超越高压约束；原1.6档65.07%未达到原高压目标，保留记录"
+      },
+      "highpressure": {
+        "optional": true,
+        "pressure_multiplier": 2.2,
+        "hp_scale_unchanged": true,
+        "goal": "高压首领/机制挑战，为有护盾、抗性、续航的实际取舍提供空间；不是普通挂机门槛；禁止按队伍装备偷偷加压",
+        "reward": "不默认进入连续刷宝反馈；单独挑战记录、首通奖励，生产数额未确认"
+      },
+      "healing": "不额外增强治疗倍率，保留C1_heal；新怪plague每3次打击给目标最多3层5秒DOT、治疗折减30%持续5秒，机制对所有阵容一致。新病患挑战仅用于高压及研究留出。"
+    },
+    "rescue": "optional F four-set. Lowest ally HP<72%, consumes root action, heal coefficient 1.9. Default F unchanged. Cost is original skill lost and four-set reservation."
+  },
+  "upgrades": {
+    "candidate": "deterministic targeted budget-concentration",
+    "price": {
+      "stone": 50,
+      "essence": 25
+    },
+    "derivation": "provisional one-time target operation from observed low-hour resource rate; 50/60=0.83h stone,25/20.56=1.22h essence before depth. Uses same source ledger and floor cost multiplier. No fee when preview rejects. No increase nominal item budget or item reroll.",
+    "preview": {
+      "seeds": 2,
+      "max_candidates": 3,
+      "progress_gain_min": 0.03,
+      "survival_gain_min": 0.03,
+      "estimated_win_gain_min": 0.25,
+      "max_progress_regression": 0.1
+    },
+    "priority": "Do not reserve all essence for washing. Standard enhance/forge/inherit possible first, then optional meaningful targeted refit."
+  },
+  "economy": {
+    "flow": {
+      "version": "r3-flow-budget-candidate",
+      "reason": "Bound rewards per real battle time instead of per trivial kill, preserve at most 25% rate advantage for speed; price real operations from target source throughput rather than inventing sinks.",
+      "overrides": {
+        "craft_stone": 160,
+        "craft_iron": 64,
+        "enhance_essence": 35,
+        "reforge_stone": 90,
+        "reforge_essence": 45
+      },
+      "material_time_basis_seconds": 30,
+      "drop_time_basis_seconds": 45,
+      "speed_rate_bonus_cap": 0.25,
+      "xp_low_floor_scale": 20,
+      "xp_low_floor_exponent": 0.5,
+      "focus_hard_drops_per_role_slot": 160
+    },
+    "budget": {
+      "version": "r3-source-budget-plus-inherit",
+      "derived_from": "8h suggested 2x forge or inheritance + 2x enhance + 2x reforge; no mandatory spending. At floor1 credited120 wins/h x .50 stone=60/h, .08 iron=9.6/h, .06 essence=7.2/h. Approx 50 drops/h x .95 salvage x 1.72 iron x .075=6.13 iron/h; essence ~13.36/h. Totals ~60 stone / 15.73 iron / 20.56 essence per eligible hour, matching illustrative operation costs 500 stone/128 iron/160 essence per8h (~62.5/16/20 per hour), before depth/speed rewards.",
+      "overrides": {
+        "stone_per_win": 0.5,
+        "iron_per_win": 0.08,
+        "essence_per_win": 0.06
+      },
+      "salvage_credit": 0.075,
+      "tutorial_reward_floor": 1,
+      "tutorial_reward_description": "earned once on first actual victory, covers one early forge/enhance/reforge tutorial; explicit source distinct from recurring material output",
+      "inherit_level_lag_min": 3,
+      "inherit_price_ratio": "1+0.1*log1p(lag)",
+      "inherit_rules": "same equipped item ID, no duplicate or new reward; preserves physical slot, quality, affixes, effect or set, enhancement and lock. Reprice by floor, output lv=floor, cost from stone & iron. Eligible matching special/set or tier5 affix, positive score delta>=5%; optional alternative to random forge."
+    },
+    "targeted_drop_hard": 160,
+    "gacha": {
+      "companion": {
+        "base": 0.04,
+        "soft_start": 17,
+        "slope": 0.06,
+        "hard": 30,
+        "target": 0.5
+      },
+      "pet": {
+        "base": 0.06,
+        "soft_start": 12,
+        "slope": 0.08,
+        "hard": 24,
+        "target": 0.5
+      }
+    },
+    "offline_cap_hours": 8,
+    "archive": {
+      "hot_items": 480,
+      "cold_items": 200000,
+      "batch_items": 256,
+      "version": "r6-awarded-v1",
+      "cold_mode": "exact compressed awarded payload, no re-roll; per-batch summary and current location/UID index, idempotent request and atomic claim recommended",
+      "overflow": "permit one already-awarded pending, stop generating loot, retain blocked time as explicit not-played indicator; resume after authorized claim"
+    }
+  },
+  "scope_limits": [
+    "ambiguous mixed-level extreme comparison still explicit unsupported; exact same-level tested up to 1e9",
+    "90-day economies use frozen battle empirical renewal approximation after first 1h and each first seed 8h; not production or real player",
+    "optional high-pressure mode and rescue stance independently validated only in challenge; default long economy does not auto-enter high mode or rescue",
+    "UI/IndexedDB transaction and actual client latency not tested"
+  ],
+  "auto_progression": {
+    "default": "regular tower auto push after player chooses loadout",
+    "fixed_floor_control": "explicit user lock, not default",
+    "max_success_chain": 3,
+    "retry_min_seconds": 900,
+    "retry_after_no_level_gain_seconds": 7200,
+    "fallback": "max(1,best-1), already cleared ordinary floor",
+    "no_auto_spend_or_equip": true,
+    "optional_high_pressure_never_auto_entered": true,
+    "evidence": "auto-push-check/REPORT.md",
+    "production_gate": "persist retry state, first-clear ID and offline settlement transaction; verify UI and resume"
+  }
+}

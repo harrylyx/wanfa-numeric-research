@@ -1,0 +1,50 @@
+--- R13
++++ R14
+@@ -1,11 +1,6 @@
+-"""R13. R12B event clock with one bounded change of use per action."""
++"""R13 clock, with only the H decision replaced. See engine.diff."""
+ 
+-from pathlib import Path
+-import sys
+-
+-ROOT = Path(__file__).resolve().parent
+-sys.path.insert(0, str(ROOT.parent / "round12/capacity"))
+-import design as d
++from policy import select
+ from arena import H, D, math, penalty, shares
+ from collections import Counter
+ 
+@@ -20,6 +15,7 @@
+     roles="---",
+     posture="0",
+     ledger=None,
++    policy="AF",
+ ):
+     if not 1 <= len(actors) <= 3 or len({x.uid for x in actors}) != len(actors):
+         raise ValueError
+@@ -86,7 +82,24 @@
+                     raw = spent = U / 2
+                     assert temp[i] == 0
+                     temp[i] = spent * a.base.credit()
+-                elif roles[i] == "H" and health[w] <= 0.7 * cap[w]:
++                elif (
++                    roles[i] == "H"
++                    and (
++                        w := select(
++                            policy,
++                            actors,
++                            health,
++                            cap,
++                            shield,
++                            temp,
++                            scene,
++                            posture,
++                            sizes,
++                            U / 2,
++                        )
++                    )
++                    is not None
++                ):
+                     ability = "H"
+                     raw = spent = U / 2
+                     restored = actors[w].base.heal(spent, cap[w] - health[w])

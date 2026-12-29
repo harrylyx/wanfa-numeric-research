@@ -1,0 +1,20 @@
+test_b (__main__.Test.test_b) ... ok
+test_budget (__main__.Test.test_budget) ... ok
+test_capacity (__main__.Test.test_capacity) ... ok
+test_extreme (__main__.Test.test_extreme) ... ok
+test_haste (__main__.Test.test_haste) ... ok
+test_pending_resume (__main__.Test.test_pending_resume) ... ok
+test_pity (__main__.Test.test_pity) ... ok
+test_reference_dedup (__main__.Test.test_reference_dedup) ... ok
+test_reload (__main__.Test.test_reload) ... ok
+test_time (__main__.Test.test_time) ... ok
+test_transaction (__main__.Test.test_transaction) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.366s
+
+OK
+haste 5.466415176277795 0 256
+haste 3.766710116593836 0 256
+time 900 3 Counter({'battles': 69, 'wins': 69, 'farm': 66, 'drops': 11, 'push': 3}) 433e1b21edfd4a91a9da22cb064acfc1c709cec50d2c2360c53c70a3c9d7e75e
+time 28800 14 Counter({'battles': 2313, 'wins': 2292, 'farm': 2278, 'drops': 498, 'push': 35}) 122da7ccb7fbda3c63c52c73a00598d8e5abf6e4d54d8cc2924dc63d1c4e8ffd

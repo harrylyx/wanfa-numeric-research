@@ -1,0 +1,68 @@
+{
+  "candidate": "optional 4piece F emergency stance: when ally <72% HP, consume entire active skill to heal 1.9x heal potency; no free attack, no extra timer. Default F retains every-2 root at 55% and 2.4 coefficient. Player selects stance before fight; support abilities not forbidden for non-medic roles. Settings apply equally to all classes.",
+  "teams": [
+    [
+      "thunder",
+      "poison",
+      "sword"
+    ],
+    [
+      "array",
+      "summon",
+      "thunder"
+    ],
+    [
+      "summon",
+      "sword",
+      "array"
+    ],
+    [
+      "body",
+      "thunder",
+      "medic"
+    ],
+    [
+      "medic",
+      "body",
+      "summon"
+    ]
+  ],
+  "enemy": [
+    "rot_guard",
+    "purge_flank",
+    "ward",
+    "burst"
+  ],
+  "seed": [
+    66001,
+    66002,
+    66003,
+    66004,
+    66005,
+    66006,
+    66007,
+    66008,
+    66009,
+    66010,
+    66011,
+    66012,
+    66013,
+    66014,
+    66015,
+    66016
+  ],
+  "builds": [
+    "DF",
+    "FE",
+    "FD"
+  ],
+  "pressure": [
+    1.6,
+    2.2
+  ],
+  "stance": [
+    false,
+    true
+  ],
+  "holdout_frozen": true
+}

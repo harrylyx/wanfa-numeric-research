@@ -1,0 +1,404 @@
+"""r3 exact resource ledger and item operations. Long sessions use empirical renewal replay
+from actual battle engine, not a prediction or the production engine."""
+from core import *
+import heapq,time
+from focus import Focus,focused_drop,HARD
+from wash import operation,MIN_TIER,HARD as WASH_HARD
+FLOW=False
+DEPTH=False
+BUDGET=False
+FLOW_CFG=json.loads((R/'economy-flow-candidate.json').read_text())
+BUDGET_CFG=json.loads((R/'economy-budget-candidate.json').read_text())
+LOCK=json.loads((R/'locked-candidate.json').read_text())['params']
+STEPS=(3600,28800,86400,604800,2592000,7776000)
+MODELS={'pure_idle':{'visits':1,'actions':False,'style':'adaptive','adverse':False},
+ 'collector':{'visits':1,'actions':True,'style':'adaptive','adverse':False},
+ 'active':{'visits':2,'actions':True,'style':'adaptive','adverse':False},
+ 'low_luck_stress':{'visits':2,'actions':True,'style':'adaptive','adverse':True}}
+class Ledger:
+    def __init__(self):
+        self.bal=collections.Counter();self.sources=collections.Counter();self.sinks=collections.Counter();self.ops=collections.Counter();self.n=0;self.history=[];self.checksum=0
+    def record(self,t,kind,deltas):
+        assert all(isinstance(v,int) for v in deltas.values())
+        assert all(self.bal[k]+v>=0 for k,v in deltas.items()),(kind,dict(deltas),dict(self.bal))
+        self.n+=1;self.ops[kind]+=1
+        for k,v in deltas.items():
+            self.bal[k]+=v
+            if v>0:self.sources[k]+=v
+            elif v<0:self.sinks[k]-=v
+        self.checksum=(self.checksum*1664525+1013904223+self.n+sum(deltas.values()))&0xffffffff
+        if len(self.history)<25:self.history.append({'event_id':self.n,'time':t,'kind':kind,'delta':dict(deltas)})
+    def affordable(self,cost):return all(self.bal[k]>=v for k,v in cost.items())
+    def verify(self):
+        assert all(self.bal[k]==self.sources[k]-self.sinks[k] and self.bal[k]>=0 for k in self.bal)
+def cost_scale(floor):return (1+floor/100)**E['cost_exponent']
+def price_craft(floor):f=cost_scale(floor);return {'stone':math.ceil(E['craft_stone']*f),'iron':math.ceil(E['craft_iron']*f)}
+def price_enhance(item):return {'essence':math.ceil(E['enhance_essence']*cost_scale(item.lv)*(1+item.enh)**1.35*(1+.08*item.q))}
+def price_reforge(item):f=cost_scale(item.lv);return {'stone':math.ceil(E['reforge_stone']*f),'essence':math.ceil(E['reforge_essence']*f)}
+def logitem(item):return (item.uid,item.slot,item.lv,item.q,item.enh,[(a.key,a.tier,round(a.points,8)) for a in item.affix],item.effect,item.setid)
+class Journey:
+    def __init__(self,seed,policy):
+        self.seed=seed;self.policy=policy;self.opt=MODELS[policy];self.t=0;self.active=0;self.uid=0;self.ledger=Ledger();self.level=1;self.xp=0;self.floor=1;self.best=0;self.first=set();self.roles=['sword','thunder','array'];self.pet='none';self.stars={k:0 for k in ROLES};self.owned=set(self.roles);self.pets=set();self.focus_states={};self.focus_hits=0;self.focus_hard=0;self.focus_max_counter=0;self.pet_stars={k:0 for k in PET};self.token_credit={'companion':0.,'pet':0.};self.pity={'companion':0,'pet':0};self.guarantee={'companion':False,'pet':False};self.draws={'companion':0,'pet':0};self.targets={'companion':0,'pet':0}
+        self.bag={};self.setheap=collections.defaultdict(list);self.heap=collections.defaultdict(list);self.low_best={};self.candidate_scores={}
+        self.rng={k:random.Random(address(seed,k)) for k in ['loot','craft','reforge','companion','pet','replay','battle']}
+        self.wash_state={};self.wash_success=0;self.wash_gains=[];self.wash_attempt_lengths=[];self.gear=[];self.upgrades=0;self.last_upgrade=None;self.upgrade_checked=0;self.equip_delta=[];self.wins=0;self.losses=0;self.drops=0;self.salvages=0;self.crafts=0;self.washes=0;self.enh=0;self.refits=0;self.escrow_peak=0;self.session_peak=0;self.first_times={k:None for k in ['item_opportunity','item_equipped','craft_available','enhance_available','reforge_available','craft_used','enhance_used','reforge_used','companion_target','pet_target','focus_first_item','set2_first','set4_first']}
+        self.first_draw={'companion':None,'pet':None};self.max_quality_seen=0;self.mech_collected=0;self.set_collected=0;self.bag_peak=0;self.bag_peak_session=0;self.battle_exact=0;self.battle_sample=0;self.battle_replay=0;self.remainder=collections.Counter();self.opportunity_events=collections.Counter();self.progress_log=[]
+        for i,role in enumerate(self.roles):
+            self.gear.append([roll_item(self.rng['loot'],self.nextuid(),1,slot=j,quality=0,starter=True) for j in range(6)])
+        self.ledger.record(0,'starter_items',{})
+    def nextuid(self):
+        self.uid+=1;return self.uid
+    def check(self):
+        assert len(self.gear)==len(self.roles)==3 and all(len(x)==6 for x in self.gear)
+        equipped=[i.uid for g in self.gear for i in g]
+        assert len(set(equipped))==18 and not any(i in self.bag for i in equipped)
+        for g in self.gear:
+            for slot,i in enumerate(g):assert i.slot==slot;i.check()
+        self.ledger.verify()
+    def stamp(self,event):
+        if self.first_times[event] is None:self.first_times[event]=round(self.t,3)
+    def score(self,role,item):
+        # Relative comparability at anchor1; gear multiplier and reserved mechanism use same scale in heuristic.
+        key=(role,item.uid,item.lv,item.q,item.enh,item.affix)
+        # item.affix immutable and hashable, side cache max size capped per session to avoid stale memory.
+        if key not in self.candidate_scores:self.candidate_scores[key]=item_score(role,item,1,'adaptive')
+        return self.candidate_scores[key]
+    def salvage(self,item,reason='salvage'):
+        # Enhanced item's salvage never reimburses enhancement essences; no free upgrade/degrade loops.
+        delta={}
+        for key in ('iron','essence'):
+            raw=E['salvage_'+key][item.q]*(BUDGET_CFG['salvage_credit'] if BUDGET else 1)+self.remainder['salvage_'+key]
+            v=math.floor(raw+1e-10);self.remainder['salvage_'+key]=raw-v;delta[key]=v
+        self.ledger.record(round(self.t,3),reason,delta)
+        self.salvages+=1
+    def popbag(self,uid):
+        return self.bag.pop(uid,None)
+    def store(self,item):
+        # No silent deletion: user-approved candidate safe rule retains all q>=2 or tier>=4 and every role's best lower item.
+        rare=item.q>=2 or any(a.tier>=4 for a in item.affix)
+        better=[]
+        for i,role in enumerate(self.roles):
+            if self.score(role,item)>=1.05*self.score(role,self.gear[i][item.slot]):self.stamp('item_opportunity')
+        if not rare:
+            for role in self.roles:
+                key=(role,item.slot);prev=self.low_best.get(key)
+                if prev not in self.bag or self.score(role,item)>self.score(role,self.bag[prev])*1.015:
+                    self.low_best[key]=item.uid;better.append(prev)
+            if item.uid not in self.low_best.values():self.salvage(item,'auto_salvage_common');return
+        self.bag[item.uid]=item
+        if item.setid:heapq.heappush(self.setheap[(item.setid,item.slot)],(-self.score(item.setid,item),item.uid))
+        for role in self.roles if self.opt['actions'] else []:
+            heapq.heappush(self.heap[(role,item.slot)],(-self.score(role,item),item.uid))
+        if not rare:
+            for old in sorted({x for x in better if x is not None}):
+                if old in self.bag and old not in self.low_best.values():
+                    prior=self.bag[old]
+                    if prior.q<=1 and not any(a.tier>=4 for a in prior.affix):
+                        self.popbag(old);self.salvage(prior,'auto_salvage_dominated')
+        self.escrow_peak=max(self.escrow_peak,len(self.bag))
+        self.session_peak=max(self.session_peak,len(self.bag))
+    def receive(self,item):
+        self.drops+=1;self.max_quality_seen=max(self.max_quality_seen,item.q)
+        self.mech_collected+=int(item.effect is not None);self.set_collected+=int(item.setid is not None)
+        self.ledger.record(round(self.t,3),'drop_item',{})
+        self.store(item)
+    def top(self,role,slot):
+        q=self.heap[(role,slot)]
+        while q and q[0][1] not in self.bag:heapq.heappop(q)
+        return self.bag[q[0][1]] if q else None
+    def equip(self,i,slot,item):
+        role=self.roles[i];old=self.gear[i][slot]
+        if self.score(role,item)<1.05*self.score(role,old):return False
+        self.popbag(item.uid);self.gear[i][slot]=item;self.ledger.record(round(self.t,3),'equip',{})
+        self.equip_delta.append(self.score(role,item)/max(1e-12,self.score(role,old))-1);self.upgrades+=1;self.last_upgrade=self.t;self.stamp('item_equipped')
+        # preserve high-value item even if unequipped; release only if candidate safe status below thresholds.
+        self.store(old)
+        return True
+    def equip_best(self):
+        # 18 independent physical slots, one item ID may not equip two heroes.
+        for i,role in enumerate(self.roles):
+            for slot in range(6):
+                item=self.top(role,slot)
+                if item:self.equip(i,slot,item)
+        for i,role in enumerate(self.roles):
+            count=sum(x.setid==role for x in self.gear[i])
+            for need in (4,2):
+                if count>=need:break
+                opts=[]
+                for slot,old in enumerate(self.gear[i]):
+                    if old.setid==role:continue
+                    h=self.setheap[(role,slot)]
+                    while h and h[0][1] not in self.bag:heapq.heappop(h)
+                    if h:
+                        x=self.bag[h[0][1]]
+                        if x.lv>=self.floor-4 and self.score(role,x)>=.85*self.score(role,old):opts.append((slot,x))
+                if len(opts)>=need-count:
+                    for slot,x in opts[:need-count]:
+                        old=self.gear[i][slot];self.popbag(x.uid);self.gear[i][slot]=x;self.store(old)
+                        self.ledger.record(round(self.t,3),'equip_set',{});self.last_upgrade=self.t
+                    count=sum(x.setid==role for x in self.gear[i]);break
+            if count>=2:self.stamp('set2_first')
+            if count>=4:self.stamp('set4_first')
+    def weakest(self):
+        return min(itertools.product(range(3),range(6)),key=lambda x:self.score(self.roles[x[0]],self.gear[x[0]][x[1]])/max(.1,rel(max(self.floor,1),1)*G['budget_by_slot'][x[1]]))
+    def cheapest_enhance(self):
+        # best value/essence among actual equipped items. Favor recent equipment to avoid reinforcing obsolete gear.
+        return max(itertools.product(range(3),range(6)),key=lambda x:self.score(self.roles[x[0]],self.gear[x[0]][x[1]])*.15/(1+self.gear[x[0]][x[1]].enh)/price_enhance(self.gear[x[0]][x[1]])['essence']/rel(max(1,self.floor),1))
+    def wash_candidate(self):
+        return min(itertools.product(range(3),range(6)),key=lambda x:(self.gear[x[0]][x[1]].lv<self.floor-4, self.gear[x[0]][x[1]].q<2, min(a.tier for a in self.gear[x[0]][x[1]].affix)))
+    def available(self):
+        if self.ledger.affordable(price_craft(self.floor)):self.stamp('craft_available')
+        i,j=self.cheapest_enhance()
+        if self.ledger.affordable(price_enhance(self.gear[i][j])):self.stamp('enhance_available')
+        i,j=self.wash_candidate()
+        if self.ledger.affordable(price_reforge(self.gear[i][j])):self.stamp('reforge_available')
+    def forge(self):
+        i,j=self.weakest();role=self.roles[i];old=self.gear[i][j]
+        if old.lv>=self.floor and old.q>=2:return False
+        price=price_craft(self.floor)
+        if not self.ledger.affordable(price):return False
+        self.ledger.record(round(self.t,3),'craft',{k:-v for k,v in price.items()});self.crafts+=1;self.stamp('craft_used')
+        item=roll_item(self.rng['craft'],self.nextuid(),self.floor,slot=j,region=role,stress=self.opt['adverse'],depth_bonus=DEPTH)
+        self.store(item)
+        if item.uid in self.bag:self.equip(i,j,item)
+        return True
+    def inherit(self):
+        if not BUDGET:return False
+        choices=[]
+        for i,j in itertools.product(range(3),range(6)):
+            role=self.roles[i];item=self.gear[i][j];lag=self.floor-item.lv
+            if lag<BUDGET_CFG['inherit_level_lag_min']:continue
+            if item.effect!=role and item.setid!=role and not any(a.tier==5 for a in item.affix):continue
+            new=replace(item,lv=self.floor);new.check()
+            gain=self.score(role,new)/max(1e-12,self.score(role,item))-1
+            if gain>=.05:choices.append((gain,i,j,new,lag))
+        if not choices:return False
+        gain,i,j,new,lag=max(choices,key=lambda x:x[0])
+        cost={k:math.ceil(v*(1+.1*math.log1p(lag))) for k,v in price_craft(self.floor).items()}
+        if not self.ledger.affordable(cost):return False
+        self.ledger.record(round(self.t,3),'inherit_lv',{k:-v for k,v in cost.items()});self.refits+=1
+        self.gear[i][j]=new;self.last_upgrade=self.t;self.equip_delta.append(gain)
+        return True
+    def enhance(self):
+        i,j=self.cheapest_enhance();old=self.gear[i][j];role=self.roles[i];cost=price_enhance(old)
+        if old.lv<self.floor-4 or not self.ledger.affordable(cost):return False
+        self.ledger.record(round(self.t,3),'enhance',{k:-v for k,v in cost.items()});self.enh+=1;self.stamp('enhance_used')
+        self.gear[i][j]=replace(old,enh=old.enh+1);self.last_upgrade=self.t;return True
+    def reforge(self):
+        i,j=self.wash_candidate();old=self.gear[i][j];role=self.roles[i];cost=price_reforge(old)
+        idx=min(range(len(old.affix)),key=lambda k:old.affix[k].tier)
+        if old.lv<self.floor-4 or old.affix[idx].tier>=MIN_TIER or not self.ledger.affordable(cost):return False
+        target=old.affix[idx].key
+        key=(old.uid,idx,target);state=self.wash_state.get(key,(0,self.t))
+        attempts,start=state;attempts+=1
+        winner,success,delta=operation(old,role,idx,target,attempts,self.seed)
+        self.ledger.record(round(self.t,3),'target_reforge',{k:-v for k,v in cost.items()});self.washes+=1;self.stamp('reforge_used')
+        self.gear[i][j]=winner
+        if winner.affix!=old.affix:self.last_upgrade=self.t;self.wash_gains.append(max(0,delta))
+        if success:
+            self.wash_success+=1;self.wash_attempt_lengths.append(attempts);self.wash_state.pop(key,None)
+        else:self.wash_state[key]=(attempts,start)
+        return True
+    def recruit(self,pool):
+        tok=pool+'_tokens';rng=self.rng[pool];conf=P['gacha'][pool]
+        while self.ledger.bal[tok]:
+            cnt=self.pity[pool];p=1 if cnt==conf['hard']-1 else min(1,conf['base']+max(0,cnt-conf['soft_start']+1)*conf['slope'])
+            assert 0<=cnt<conf['hard']
+            self.draws[pool]+=1
+            if self.first_draw[pool] is None:self.first_draw[pool]=self.t
+            self.ledger.record(round(self.t,3),'draw_'+pool,{tok:-1})
+            if rng.random()<p:
+                target_id='medic' if pool=='companion' else 'turtle'
+                if self.guarantee[pool] or rng.random()<conf['target']:
+                    chosen=target_id;self.guarantee[pool]=False;self.targets[pool]+=1;self.stamp(pool+'_target')
+                else:
+                    choices=[x for x in (ROLES if pool=='companion' else PET[1:]) if x!=target_id];chosen=rng.choice(choices);self.guarantee[pool]=True
+                self.pity[pool]=0
+                own=self.owned if pool=='companion' else self.pets
+                if chosen in own:self.ledger.record(round(self.t,3),'duplicate_'+pool,{pool+'_shard_'+chosen:5})
+                else:own.add(chosen);self.ledger.record(round(self.t,3),'unlock_'+pool,{})
+            else:
+                self.pity[pool]+=1
+                # Ordinary acquisition still useful: targeted pool-exclusive fragments, same no-pay ledger.
+                chosen=rng.choice(ROLES if pool=='companion' else PET[1:])
+                self.ledger.record(round(self.t,3),'low_pull_'+pool,{pool+'_shard_'+chosen:1})
+        if pool=='companion':
+            # No transfer of equipment IDs outside 18 slots: candidate shared loadout follows role swap.
+            if 'medic' in self.owned and self.policy!='pure_idle' and self.level>=12:
+                self.roles[2]='medic'
+            for role in sorted(self.owned):
+                key='companion_shard_'+role;cost=6+4*self.stars[role]
+                if self.stars[role]<5 and self.ledger.bal[key]>=cost:
+                    self.ledger.record(round(self.t,3),'companion_star',{key:-cost});self.stars[role]+=1
+        else:
+            if 'turtle' in self.pets:self.pet='turtle'
+            elif self.pets:self.pet=sorted(self.pets)[0]
+            for pet in sorted(self.pets):
+                key='pet_shard_'+pet;cost=6+3*self.pet_stars[pet]
+                if self.pet_stars[pet]<5 and self.ledger.bal[key]>=cost:
+                    self.ledger.record(round(self.t,3),'pet_rank',{key:-cost});self.pet_stars[pet]+=1
+    def level_up(self):
+        while self.xp>=E['xp_base']+E['xp_linear']*(self.level-1):
+            self.xp-=E['xp_base']+E['xp_linear']*(self.level-1);self.level+=1
+    def win_reward(self,floor,first=False,boss=False,seconds=0):
+        self.wins+=1
+        factor=(1+floor/100)**E['reward_exponent'];delta={}
+        credit=1.0
+        if FLOW:
+            credit0=min(1,max(0,seconds/FLOW_CFG['material_time_basis_seconds']))
+            credit=credit0*(1+FLOW_CFG['speed_rate_bonus_cap']*(1-credit0))
+        for key,rate in [('stone',E['stone_per_win']),('iron',E['iron_per_win']),('essence',E['essence_per_win'])]:
+            val=rate*(factor if key!='essence' else 1)*(1.5 if boss else 1)*credit+self.remainder[key]
+            n=math.floor(val);self.remainder[key]=val-n;delta[key]=n
+        xp0=E['xp_per_win']*(2 if boss else 1)*credit
+        if FLOW:xp0/= (1+max(0,self.level-floor)/FLOW_CFG['xp_low_floor_scale'])**FLOW_CFG['xp_low_floor_exponent']
+        xp0+=self.remainder['xp'];xp_add=math.floor(xp0);self.remainder['xp']=xp0-xp_add;self.xp+=xp_add
+        for pool in ('companion','pet'):
+            self.token_credit[pool]+=seconds
+            limit=E[pool+'_token_seconds'];n=int(self.token_credit[pool]//limit)
+            if n:self.token_credit[pool]-=n*limit;delta[pool+'_tokens']=n
+        if first:
+            assert floor not in self.first
+            self.first.add(floor);self.best=max(floor,self.best);delta['stone']+=10
+            if floor%5==0:delta['companion_tokens']=delta.get('companion_tokens',0)+E['companion_first_boss_tokens']
+            if floor%10==0:delta['pet_tokens']=delta.get('pet_tokens',0)+E['pet_first_boss_tokens']
+        self.ledger.record(round(self.t,3),'first_clear' if first else 'repeat_win',delta)
+        if BUDGET and first and floor==BUDGET_CFG['tutorial_reward_floor']:
+            grant=collections.Counter(price_craft(1));grant.update(price_reforge(self.gear[0][0]));grant.update(price_enhance(self.gear[0][0]))
+            self.ledger.record(round(self.t,3),'tutorial_once_after_win',dict(grant))
+        chance=G['drop_probability']*(.75 if self.opt['adverse'] else 1)
+        if FLOW:
+            d0=min(1,max(0,seconds/FLOW_CFG['drop_time_basis_seconds']))
+            chance*=d0*(1+FLOW_CFG['speed_rate_bonus_cap']*(1-d0))
+        if boss or self.rng['loot'].random()<chance:
+            rng=self.rng['loot'];slot=None;region=None
+            if FLOW:
+                k=(self.farm_role,self.farm_slot) if self.opt['actions'] else ('sword',0)
+                focus=self.focus_states.setdefault(k,Focus(k[0],k[1]))
+                item,hit,hard=focused_drop(rng,self.nextuid(),floor,focus,boss,stress=self.opt['adverse'],depth_bonus=DEPTH)
+                self.focus_hits+=int(hit);self.focus_hard+=int(hard);
+                if hit:self.stamp('focus_first_item')
+                self.focus_max_counter=max(self.focus_max_counter,focus.miss)
+                self.receive(item)
+            else:
+                if self.opt['actions']:
+                    slot=self.farm_slot if rng.random()<.45 else None;region=self.farm_role
+                self.receive(roll_item(rng,self.nextuid(),floor,slot,region,boss,stress=self.opt['adverse']))
+        # Track *first* opportunity using cheap minimums; more detailed true target affordability after sessions.
+        if self.first_times['craft_available'] is None and self.ledger.affordable(price_craft(self.floor)):self.stamp('craft_available')
+        # starter gear lv1: these are exact minimum available operation cost, later record actual targeted cost.
+        if self.first_times['enhance_available'] is None and self.ledger.bal['essence']>=min(price_enhance(i)['essence'] for g in self.gear for i in g):self.stamp('enhance_available')
+        if self.first_times['reforge_available'] is None and any(self.ledger.affordable(price_reforge(i)) for g in self.gear for i in g):self.stamp('reforge_available')
+    def battle(self,floor,kind,params,seed):
+        return battle(tuple(self.roles),kind,seed,dict(params,r4_mechanics=True),self.opt['style'],self.level,floor,self.gear,self.pet,[self.stars[x] for x in self.roles],self.pet_stars[self.pet])
+    def farm(self,seconds,exact=False):
+        end=self.t+seconds;start=self.t
+        reserve=min(600,max(90,seconds*.10)) if self.opt['actions'] else 0
+        farm_end=end-reserve
+        farm=max(1,self.floor);kind=('melee','pack','armor','ward','healer','burst')[(farm-1)%6]
+        # Config is frozen during this session; apply accumulated cultivation XP on next interaction/session.
+        self.farm_role,self.farm_slot=self.roles[self.weakest()[0]],self.weakest()[1] if self.opt['actions'] else 0
+        samples=[]
+        if not exact:
+            for _ in range(12):
+                samples.append(self.battle(farm,kind,P['ordinary'],self.rng['battle'].getrandbits(32)));self.battle_sample+=1
+        bag_start=len(self.bag)
+        while self.t<farm_end:
+            if exact:
+                r=self.battle(farm,kind,P['ordinary'],self.rng['battle'].getrandbits(32));self.battle_exact+=1
+            else:r=self.rng['replay'].choice(samples);self.battle_replay+=1
+            dt=r['duration']+B['rest']
+            if self.t+dt>farm_end:break
+            self.t+=dt;self.active+=dt
+            if r['win']:self.win_reward(farm,first=(farm not in self.first),boss=False,seconds=dt)
+            else:self.losses+=1;self.ledger.record(round(self.t,3),'farm_loss',{})
+        self.t=farm_end
+        self.bag_peak_session=max(self.bag_peak_session,max(0,len(self.bag)-bag_start))
+        self.bag_peak=max(self.bag_peak,len(self.bag))
+        # Session escrow bounded by absolute max arrivals for the session, preserved no silent deletion.
+        assert max(0,len(self.bag)-bag_start)<=math.floor(seconds/(B['dt']+B['rest']))+1
+        self.level_up()
+        if self.opt['actions']:self.interact(end)
+        self.t=end
+        self.check()
+        # Cached scores limited to a session; heap uses immutable item score and lazy removal.
+        self.candidate_scores={}
+        self.progress_log.append({'time':self.t,'floor':self.floor,'best':self.best,'level':self.level,'wins':self.wins,'losses':self.losses})
+    def interact(self,deadline):
+        self.equip_best();self.available()
+        # Voluntary agent: targeted 1 or 2 weak-slot attempts, finite budget at each visit, and actual purchased effect.
+        # Optional reserve policy: at most one wash attempted before general upgrades;
+        # pursue current target only if still equipped, otherwise retain everything.
+        # No debit for a non-eligible desired affix; improve or keep, no compulsory sink.
+        if self.policy in ('active','low_luck_stress'):self.reforge()
+        for _ in range(2 if self.policy in ('active','low_luck_stress') else 1):
+            if not self.inherit():self.forge()
+            self.enhance()
+        if self.policy=='collector':self.reforge()
+        self.recruit('companion');self.recruit('pet')
+        # Recompute role-indexed heaps if recruitment changed composition, so new role candidates available.
+        if self.roles[2]=='medic' and not any(k[0]=='medic' for k in self.heap):
+            for item in self.bag.values():heapq.heappush(self.heap[('medic',item.slot)],(-self.score('medic',item),item.uid))
+        self.equip_best()
+        # Candidate push loop separate from repeat farm; all first clear rewards idempotent.
+        for _ in range(10):
+            if deadline-self.t<B['limit']+B['rest']:break
+            f=self.best+1;kind=('melee','pack','armor','ward','healer','burst')[(f-1)%6]
+            if f%5==0:kind='burst'
+            p=LOCK if f%5==0 else P['ordinary']
+            rr=self.battle(f,kind,p,self.rng['battle'].getrandbits(32));self.battle_exact+=1
+            dt=rr['duration']+B['rest'];self.active+=dt;self.t+=dt
+            if rr['win']:
+                self.win_reward(f,first=True,boss=f%5==0,seconds=dt);self.level_up();self.floor=max(1,self.best-1)
+            else:self.losses+=1;self.ledger.record(round(self.t,3),'push_loss',{});break
+        self.check()
+    def snapshot(self,at):
+        i,j=self.cheapest_enhance();k,l=self.wash_candidate()
+        craft=price_craft(self.floor);enh=price_enhance(self.gear[i][j]);wash=price_reforge(self.gear[k][l]);b=self.ledger.bal
+        source=self.ledger.sources
+        def wait(cost):return max(max(0,cost[r]-b[r])/(source[r]/max(1,self.active)) if source[r]>0 else (0 if b[r]>=cost[r] else 1e20) for r in cost)
+        def ops(cost):return min(b[r]/cost[r] for r in cost)
+        return {'policy':self.policy,'seed':self.seed,'calendar_s':at,'active_s':self.active,'level':self.level,'floor':self.floor,'best':self.best,'wins':self.wins,'losses':self.losses,'drops':self.drops,'salvage':self.salvages,'gear_updates':self.upgrades,'enhancements':self.enh,'crafts':self.crafts,'washes':self.washes,'wash_success':self.wash_success,'wash_gain_mean':avg(self.wash_gains),'wash_attempt_p90':quant(self.wash_attempt_lengths,.9) or 0,'inheritances':self.refits,'gear_avg_lv':avg([i.lv for g in self.gear for i in g]),'bag':len(self.bag),'escrow_peak':self.escrow_peak,'max_session_new_items':self.bag_peak_session,'last_upgrade_ago_h':(at-self.last_upgrade)/3600 if self.last_upgrade is not None else -1,'comp_draws':self.draws['companion'],'pet_draws':self.draws['pet'],'owned_comp':len(self.owned),'owned_pet':len(self.pets),'pet_rank':self.pet_stars[self.pet],'focus_hits':self.focus_hits,'focus_guarantees':self.focus_hard,'focus_max_counter':self.focus_max_counter,'comp_target':self.targets['companion'],'pet_target':self.targets['pet'],'tokens_comp':b['companion_tokens'],'tokens_pet':b['pet_tokens'],'stone':b['stone'],'iron':b['iron'],'essence':b['essence'],'craft_ops':ops(craft),'enhance_ops':ops(enh),'reforge_ops':ops(wash),'craft_block_wait_s':wait(craft),'enhance_block_wait_s':wait(enh),'reforge_block_wait_s':wait(wash),'craft_stone_ratio':b['stone']/craft['stone'],'craft_iron_ratio':b['iron']/craft['iron'],'ledger_events':self.ledger.n,'ledger_hash':self.ledger.checksum,'battle_exact':self.battle_exact,'battle_sample':self.battle_sample,'battle_replay':self.battle_replay}
+def run(seed,policy,horizon=90):
+    s=Journey(seed,policy);rows=[]
+    visits=s.opt['visits'];day=24*3600
+    # first hour split four decisions, pure idle does not interact. At each subsequent session use <=8h.
+    for i in range(4):s.farm(900,exact=True)
+    rows.append(s.snapshot(3600))
+    s.farm(7*3600,exact=seed%1000==1)
+    rows.append(s.snapshot(28800))
+    if visits==2:s.t=12*3600;s.farm(8*3600)
+    s.t=day;rows.append(s.snapshot(day))
+    for d in range(1,horizon):
+        s.t=d*day;s.farm(8*3600)
+        if visits==2:s.t=d*day+12*3600;s.farm(8*3600)
+        s.t=(d+1)*day
+        if d+1 in (7,30,90):rows.append(s.snapshot(s.t))
+    s.check()
+    first={'policy':policy,'seed':seed,**{k:v if v is not None else -1 for k,v in s.first_times.items()},'mean_upgrade_score_delta':avg(s.equip_delta),'upgrade_count':len(s.equip_delta),'bag_peak':s.bag_peak,'pity_comp':s.pity['companion'],'pity_pet':s.pity['pet']}
+    ledger=[{'policy':policy,'seed':seed,'resource':k,'income':s.ledger.sources[k],'spent':s.ledger.sinks[k],'balance':s.ledger.bal[k]} for k in sorted(s.ledger.bal)]
+    return rows,first,ledger,s
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--seeds',type=int,default=4);parser.add_argument('--days',type=int,default=90);parser.add_argument('--quick',action='store_true');parser.add_argument('--start-seed',type=int,default=11001);parser.add_argument('--variant',choices=['current','flow','depth','budget'],default='current');args=parser.parse_args()
+    FLOW=args.variant in ('flow','depth','budget');DEPTH=args.variant in ('depth','budget');BUDGET=args.variant=='budget'
+    if FLOW:E.update(FLOW_CFG['overrides'])
+    if BUDGET:E.update(BUDGET_CFG['overrides'])
+    suffix='-'+args.variant if FLOW else ''
+    allrows=[];allfirst=[];allledger=[]
+    start=time.monotonic()
+    for policy,seed in itertools.product(MODELS,range(args.start_seed,args.start_seed+args.seeds)):
+        rows,first,ledger,state=run(seed,policy,1 if args.quick else args.days)
+        allrows+=rows;allfirst.append(first);allledger+=ledger
+        print('completed',policy,seed,'floor',state.best,'items',state.drops,'elapsed',round(time.monotonic()-start,1),flush=True)
+        csv_out('economy-paths'+suffix+'.csv',allrows);csv_out('economy-first'+suffix+'.csv',allfirst);csv_out('economy-ledger'+suffix+'.csv',allledger)
+    summary=[]
+    keys=[k for k in allrows[0] if k not in ('policy','seed','calendar_s','ledger_hash')]
+    for policy,t in itertools.product(MODELS,sorted(set(x['calendar_s'] for x in allrows))):
+        rs=[r for r in allrows if r['policy']==policy and r['calendar_s']==t]
+        if not rs:continue
+        row={'policy':policy,'calendar_s':t,'n':len(rs)}
+        for k in keys:row[k+'_p50']=quant([r[k] for r in rs],.5);row[k+'_p90']=quant([r[k] for r in rs],.9)
+        summary.append(row)
+    csv_out('economy-summary'+suffix+'.csv',summary)
+    print('DONE',len(allrows),len(allledger),round(time.monotonic()-start,2),flush=True)

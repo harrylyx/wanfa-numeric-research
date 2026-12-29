@@ -1,0 +1,232 @@
+{
+  "hp_calibration": {
+    "melee": 4.0,
+    "pack": 3.5,
+    "tank": 3.0,
+    "healer": 2.5,
+    "burst": 3.0,
+    "magic": 3.0,
+    "poison_resist": 3.0
+  },
+  "atk_calibration": 1.25,
+  "held_out_teams": 31,
+  "battles": 41664,
+  "summary": [
+    {
+      "policy": "damage",
+      "variant": "none",
+      "support": false,
+      "n": 896,
+      "wins": 0.9988839285714286,
+      "duration_p50": 19.0,
+      "win_duration_p50": 19.0
+    },
+    {
+      "policy": "damage",
+      "variant": "none",
+      "support": true,
+      "n": 2576,
+      "wins": 0.9988354037267081,
+      "duration_p50": 22.5,
+      "win_duration_p50": 22.5
+    },
+    {
+      "policy": "damage",
+      "variant": "flank",
+      "support": false,
+      "n": 896,
+      "wins": 1,
+      "duration_p50": 17.25,
+      "win_duration_p50": 17.25
+    },
+    {
+      "policy": "damage",
+      "variant": "flank",
+      "support": true,
+      "n": 2576,
+      "wins": 0.9957298136645962,
+      "duration_p50": 22.5,
+      "win_duration_p50": 22.5
+    },
+    {
+      "policy": "damage",
+      "variant": "cleanse",
+      "support": false,
+      "n": 896,
+      "wins": 0.9587053571428571,
+      "duration_p50": 22.5,
+      "win_duration_p50": 22.5
+    },
+    {
+      "policy": "damage",
+      "variant": "cleanse",
+      "support": true,
+      "n": 2576,
+      "wins": 0.9926242236024845,
+      "duration_p50": 25.5,
+      "win_duration_p50": 25.5
+    },
+    {
+      "policy": "damage",
+      "variant": "heal_cut",
+      "support": false,
+      "n": 896,
+      "wins": 0.9988839285714286,
+      "duration_p50": 19.0,
+      "win_duration_p50": 19.0
+    },
+    {
+      "policy": "damage",
+      "variant": "heal_cut",
+      "support": true,
+      "n": 2576,
+      "wins": 0.9988354037267081,
+      "duration_p50": 23.0,
+      "win_duration_p50": 23.0
+    },
+    {
+      "policy": "defense",
+      "variant": "none",
+      "support": false,
+      "n": 896,
+      "wins": 0.5982142857142857,
+      "duration_p50": 44.0,
+      "win_duration_p50": 38.0
+    },
+    {
+      "policy": "defense",
+      "variant": "none",
+      "support": true,
+      "n": 2576,
+      "wins": 0.8784937888198758,
+      "duration_p50": 40.0,
+      "win_duration_p50": 38.5
+    },
+    {
+      "policy": "defense",
+      "variant": "flank",
+      "support": false,
+      "n": 896,
+      "wins": 0.8459821428571429,
+      "duration_p50": 34.0,
+      "win_duration_p50": 32.5
+    },
+    {
+      "policy": "defense",
+      "variant": "flank",
+      "support": true,
+      "n": 2576,
+      "wins": 0.8773291925465838,
+      "duration_p50": 41.0,
+      "win_duration_p50": 39.25
+    },
+    {
+      "policy": "defense",
+      "variant": "cleanse",
+      "support": false,
+      "n": 896,
+      "wins": 0.39174107142857145,
+      "duration_p50": 49.5,
+      "win_duration_p50": 45.0
+    },
+    {
+      "policy": "defense",
+      "variant": "cleanse",
+      "support": true,
+      "n": 2576,
+      "wins": 0.8579192546583851,
+      "duration_p50": 44.75,
+      "win_duration_p50": 42.5
+    },
+    {
+      "policy": "defense",
+      "variant": "heal_cut",
+      "support": false,
+      "n": 896,
+      "wins": 0.5982142857142857,
+      "duration_p50": 44.0,
+      "win_duration_p50": 38.0
+    },
+    {
+      "policy": "defense",
+      "variant": "heal_cut",
+      "support": true,
+      "n": 2576,
+      "wins": 0.8687888198757764,
+      "duration_p50": 41.5,
+      "win_duration_p50": 39.75
+    },
+    {
+      "policy": "defense_guard",
+      "variant": "none",
+      "support": false,
+      "n": 896,
+      "wins": 0.8649553571428571,
+      "duration_p50": 36.0,
+      "win_duration_p50": 34.5
+    },
+    {
+      "policy": "defense_guard",
+      "variant": "none",
+      "support": true,
+      "n": 2576,
+      "wins": 0.8784937888198758,
+      "duration_p50": 40.0,
+      "win_duration_p50": 38.5
+    },
+    {
+      "policy": "defense_guard",
+      "variant": "flank",
+      "support": false,
+      "n": 896,
+      "wins": 0.9274553571428571,
+      "duration_p50": 32.5,
+      "win_duration_p50": 32.25
+    },
+    {
+      "policy": "defense_guard",
+      "variant": "flank",
+      "support": true,
+      "n": 2576,
+      "wins": 0.8765527950310559,
+      "duration_p50": 41.25,
+      "win_duration_p50": 39.75
+    },
+    {
+      "policy": "defense_guard",
+      "variant": "cleanse",
+      "support": false,
+      "n": 896,
+      "wins": 0.7622767857142857,
+      "duration_p50": 42.5,
+      "win_duration_p50": 39.25
+    },
+    {
+      "policy": "defense_guard",
+      "variant": "cleanse",
+      "support": true,
+      "n": 2576,
+      "wins": 0.8579192546583851,
+      "duration_p50": 44.75,
+      "win_duration_p50": 42.5
+    },
+    {
+      "policy": "defense_guard",
+      "variant": "heal_cut",
+      "support": false,
+      "n": 896,
+      "wins": 0.8649553571428571,
+      "duration_p50": 36.0,
+      "win_duration_p50": 34.5
+    },
+    {
+      "policy": "defense_guard",
+      "variant": "heal_cut",
+      "support": true,
+      "n": 2576,
+      "wins": 0.8726708074534162,
+      "duration_p50": 41.5,
+      "win_duration_p50": 39.75
+    }
+  ]
+}

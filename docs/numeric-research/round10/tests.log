@@ -1,0 +1,20 @@
+test_all_spends (test_r10.Checks.test_all_spends) ... ok
+test_bounded_opportunities (test_r10.Checks.test_bounded_opportunities) ... ok
+test_brute_pressure (test_r10.Checks.test_brute_pressure) ... ok
+test_drop_rate (test_r10.Checks.test_drop_rate) ... ok
+test_healing_debits (test_r10.Checks.test_healing_debits) ... ok
+test_independent_timing (test_r10.Checks.test_independent_timing) ... ok
+test_invalid_gear (test_r10.Checks.test_invalid_gear) ... ok
+test_level (test_r10.Checks.test_level) ... ok
+test_milestones (test_r10.Checks.test_milestones) ... ok
+test_no_duplicate_actor (test_r10.Checks.test_no_duplicate_actor) ... ok
+test_raw (test_r10.Checks.test_raw) ... ok
+test_registered (test_r10.Checks.test_registered) ... ok
+test_simultaneous (test_r10.Checks.test_simultaneous) ... ok
+test_transfer (test_r10.Checks.test_transfer) ... ok
+test_trigger_arms (test_r10.Checks.test_trigger_arms) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.191s
+
+OK

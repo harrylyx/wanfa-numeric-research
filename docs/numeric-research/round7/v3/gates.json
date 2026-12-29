@@ -1,0 +1,172 @@
+{
+  "id": "r7-03",
+  "approval": "research only",
+  "development": {
+    "seed": 1110001,
+    "n": 24,
+    "teams": [
+      "025",
+      "451",
+      "630",
+      "241",
+      "102",
+      "460"
+    ],
+    "enemies": [
+      "armor",
+      "burst",
+      "plague",
+      "pack"
+    ],
+    "candidates": [
+      [
+        0.96,
+        0.78
+      ],
+      [
+        1.04,
+        0.84
+      ],
+      [
+        1.1,
+        0.87
+      ],
+      [
+        1.16,
+        0.9
+      ],
+      [
+        1.22,
+        0.93
+      ],
+      [
+        1.28,
+        0.96
+      ],
+      [
+        1.34,
+        1.0
+      ]
+    ]
+  },
+  "holdout": {
+    "seed": 1210001,
+    "n": 256,
+    "teams": [
+      "045",
+      "130",
+      "361",
+      "405",
+      "260",
+      "524"
+    ],
+    "enemies": [
+      "ward3",
+      "healer3",
+      "rot3",
+      "flank3"
+    ],
+    "screen_seed": 1220001,
+    "qd_seed": 1230001,
+    "sensitivity_seed": 1240001,
+    "economic_seed": 1250001
+  },
+  "roles": [
+    "sword",
+    "thunder",
+    "poison",
+    "body",
+    "summon",
+    "medic",
+    "array"
+  ],
+  "pressure": [
+    0,
+    0.7,
+    1,
+    1.3,
+    1.6,
+    2.2
+  ],
+  "gates": {
+    "ordinary_min": 0.85,
+    "ordinary_p50": [
+      10,
+      35
+    ],
+    "mid": [
+      0.4,
+      0.85
+    ],
+    "max_win_1.6": 0.5,
+    "max_win_2.2": 0.5,
+    "useful_stat": 0.03,
+    "useful_mechanism": 0.05,
+    "min_cells": 3,
+    "max_top_share": 0.6,
+    "viable": 0.6,
+    "max_single_effect_share": 0.75,
+    "first_item": 300,
+    "craft_or_enhance_funded": 3600,
+    "wash_funded": 7200,
+    "wash_useful": 0.03
+  },
+  "qd": {
+    "pairs": "ABDEF ordered distinct",
+    "forms": [
+      1,
+      2,
+      4
+    ],
+    "profiles": [
+      "offense",
+      "defense",
+      "sustain",
+      "trigger"
+    ],
+    "hp": [
+      0.45,
+      0.7,
+      0.9
+    ],
+    "hps": [
+      0.2,
+      1,
+      3
+    ],
+    "procs": [
+      0.1,
+      0.3,
+      0.6
+    ],
+    "feasible": 0.5,
+    "screen_n": 8,
+    "teams": [
+      "045",
+      "130",
+      "260"
+    ],
+    "enemies": [
+      "ward3",
+      "rot3",
+      "flank3"
+    ],
+    "pressure": [
+      1.6,
+      2.2
+    ]
+  },
+  "economic_policies": [
+    "fixed",
+    "auto",
+    "daily",
+    "active",
+    "low",
+    "set",
+    "enhance",
+    "inherit",
+    "wash",
+    "alternate"
+  ],
+  "gate_notes": "See PLAN.md. One independent final holdout. Failure remains failed."
+}

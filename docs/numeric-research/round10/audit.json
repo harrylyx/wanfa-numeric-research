@@ -1,0 +1,53 @@
+{
+  "frontier": {
+    "-0": 1,
+    "K2": 2,
+    "K4": 5,
+    "M2": 9,
+    "M4": 7,
+    "S2": 1,
+    "S4": 4
+  },
+  "max_se": 1.405469808649821,
+  "rank4_vs_rank2": {
+    "K": {
+      "better": 12,
+      "equal": 0,
+      "worse": 0
+    },
+    "M": {
+      "better": 9,
+      "equal": 3,
+      "worse": 0
+    },
+    "S": {
+      "better": 12,
+      "equal": 0,
+      "worse": 0
+    }
+  },
+  "swaps_same": 110,
+  "unique": [
+    {
+      "nominal_ties": 43,
+      "peak": 200.0,
+      "task": "pack",
+      "unique": 141,
+      "unique_ties": 18
+    },
+    {
+      "nominal_ties": 7,
+      "peak": 133.33333333333334,
+      "task": "plate",
+      "unique": 141,
+      "unique_ties": 4
+    },
+    {
+      "nominal_ties": 1,
+      "peak": 18.0,
+      "task": "stress",
+      "unique": 141,
+      "unique_ties": 1
+    }
+  ]
+}

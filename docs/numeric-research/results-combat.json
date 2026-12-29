@@ -1,0 +1,25 @@
+{
+  "combat": {
+    "difficulty_fitted_from_dev_seeds": {
+      "melee": 3.75,
+      "pack": 3.5,
+      "tank": 3.5,
+      "healer": 2.0,
+      "burst": 2.75,
+      "magic": 2.75,
+      "poison_resist": 3.25
+    },
+    "dev_seed_count": 8,
+    "holdout_seed_count": 32,
+    "battles_main": 15680,
+    "battles_sensitivity": 672,
+    "battles_pets": 1344,
+    "win_rate_mean": 0.5682408163265306,
+    "cell_all_win": 103,
+    "cell_all_lose": 88,
+    "team_mean_min": 0,
+    "team_mean_max": 0.9642857142857143,
+    "max_tick_events": 12,
+    "max_root_procs": 3
+  }
+}

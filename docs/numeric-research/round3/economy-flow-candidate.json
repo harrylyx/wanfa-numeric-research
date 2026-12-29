@@ -1,0 +1,11 @@
+{
+ "version":"r3-flow-budget-candidate",
+ "reason":"Bound rewards per real battle time instead of per trivial kill, preserve at most 25% rate advantage for speed; price real operations from target source throughput rather than inventing sinks.",
+ "overrides":{"craft_stone":160,"craft_iron":64,"enhance_essence":35,"reforge_stone":90,"reforge_essence":45},
+ "material_time_basis_seconds":30,
+ "drop_time_basis_seconds":45,
+ "speed_rate_bonus_cap":0.25,
+ "xp_low_floor_scale":20,
+ "xp_low_floor_exponent":0.5,
+ "focus_hard_drops_per_role_slot":160
+}

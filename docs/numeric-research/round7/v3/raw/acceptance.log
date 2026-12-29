@@ -1,0 +1,10 @@
+test_actual_worst_case_four (__main__.Acceptance.test_actual_worst_case_four) ... ok
+test_legacy_b_transfer (__main__.Acceptance.test_legacy_b_transfer) ... ok
+test_legal_affix_rolls (__main__.Acceptance.test_legal_affix_rolls) ... ok
+test_protected_recovery (__main__.Acceptance.test_protected_recovery) ... ok
+test_warning_and_rest (__main__.Acceptance.test_warning_and_rest) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.687s
+
+OK

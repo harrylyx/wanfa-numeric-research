@@ -1,0 +1,34 @@
+{
+  "variant": "T",
+  "cfg": [
+    0.96,
+    0.78
+  ],
+  "loss": 2.77375,
+  "difficulty": 1.360902777777778,
+  "gap": 1.2256944444444446,
+  "attributes": [
+    "attack",
+    "dot",
+    "heal",
+    "hp",
+    "res",
+    "shield",
+    "summon"
+  ],
+  "gain": [
+    "B",
+    "D",
+    "E",
+    "F"
+  ],
+  "cost": [
+    "A",
+    "B",
+    "F"
+  ],
+  "effects": [
+    "B",
+    "F"
+  ]
+}

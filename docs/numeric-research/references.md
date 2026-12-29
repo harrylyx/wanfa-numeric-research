@@ -1,0 +1,17 @@
+# 文献核实与取舍（2026-12-29）
+检索主题：automated game balance、multiobjective optimization、PvE multidimensional difficulty、game-economy simulation、idle progression、soft-pity。以下通过学术出版页面、作者公开全文或原文 PDF 核对；仅提炼方法，不复制游戏、论文数值或全文。并非穷尽系统综述。
+
+| 文献和核实原始来源 | 核实范围 | 采用内容与限制 |
+|---|---|---|
+| Pfau, Liapis, Yannakakis & Malaka (2023), **Dungeons & Replicants II: Automated Game Balancing Across Multiple Difficulty Dimensions via Deep Player Behavior Modeling**, IEEE ToG 15(2), [DOI 10.1109/TG.2022.3167728](https://doi.org/10.1109/TG.2022.3167728)，[作者全文 PDF](https://antoniosliapis.com/papers/dungeons_replicants_automated_game_balancing_across_multiple_difficulty_dimensions_via_deep_player_behavior_modeling.pdf) | 原文；213名 Aion 玩家、半年动作轨迹、8类NPC与难度维度 | 按敌型/难度评价角色，不仅比平均胜率；研究有真实玩家数据，万法没有，当前行为代理只是预设策略。 |
+| Dormans (2011), **Simulating Mechanics to Study Emergence in Games**, AAAI AIIDE workshop WS-11-19, pp.2–7, [DOI](https://doi.org/10.1609/aiide.v7i3.12477)，[AAAI 全文](https://cdn.aaai.org/ojs/12477/12477-52-16005-1-2-20201228.pdf) | 原文 Resource Flow、反馈环与 SimWar 示例 | 来源、池、转换、消耗的可执行经济图；跟踪反馈环。示例并非挂机RPG，不直接借产量掉率。 |
+| Rupp & Eckert (2024), **GEEvo: Game Economy Generation and Balancing with Evolutionary Algorithms**, IEEE CEC 2024, [作者全文](https://arxiv.org/html/2404.18574v1)，[源码](https://github.com/FlorianRupp/GEEvo-game-economies) | 原文 III 图模型、IV-B 冷却/法力/攻速案例、V–VI限制 | 经济图、模拟输出和目标驱动参数搜索；文中未实现依池状态变化的边权及正反馈环，未真实真人试玩，多目标仍列为未来工作。 |
+| Hernandez, Gbadamosi, Goodman & Walker (2020), **Metagame Autobalancing for Competitive Multiplayer Games**, IEEE CoG, [出版页](https://ieeexplore.ieee.org/document/9231762/)，[全文](https://arxiv.org/pdf/2006.04419) | 原文参数化目标图、策略级矩阵、模拟优化 | 竞技目标图改为行=阵容，列=敌型的 PvE 成功率/耗时/资源矩阵；不同构筑有不同优势，而非全体50%。 |
+| Volz, Rudolph & Naujoks (2016), **Demonstrating the Feasibility of Automatic Game Balancing**, GECCO 2016, pp.269–276, [全文](https://arxiv.org/pdf/1603.03795) | 原文多目标定义、Top Trumps 案例、人类玩家感知的未来验证 | 公平、紧张度等目标彼此冲突，保留 Pareto 权衡；仿真目标不是娱乐体验本身。 |
+| Jaffe et al. (2012), **Evaluating Competitive Game Balance with Restricted Play**, AIIDE, pp.26–31, [作者全文](https://grail.cs.washington.edu/wp-content/uploads/2015/08/jaffe2012ecg.pdf) | 原文限定策略/动作比较、局部机制禁用案例 | 限制策略后观察性能下降，检验技能、词缀是否有用。应用至同敌同种子不同限制对照，不照搬竞技胜率。 |
+| Deb, Pratap, Agarwal & Meyarivan (2002), **A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II**, IEEE TEVC 6(2),182–197，[DOI](https://doi.org/10.1109/4235.996017)，[全文](https://web.njit.edu/~horacio/Math451H/download/2002-6-2-DEB-NSGA-II.pdf) | 原文非支配排序、拥挤距离、约束 | 若参数多可用 NSGA-II；本次只做网格/敏感性，未运行 NSGA-II。先硬约束，再 Pareto，不用综合分掩盖系统性失败。 |
+| Hou, Zhu & Zhang (2026), **State-Dependent Asymmetry in Soft-Pity Gacha Waiting-Time Models: Exact Recurrences, Tail Risk, and Featured-Target Extensions**, Symmetry 18(6):1051, [DOI](https://doi.org/10.3390/sym18061051)，[全文](https://www.mdpi.com/2073-8994/18/6/1051) | 原文§2–3、定向目标及重复卷积 | 以吸收链算均值、方差、P90、最大等待、目标保证态；MC核验。文中的0.6%/90抽是示例，不当作游戏正式概率。 |
+| Alharthi et al. (2018), **Playing to Wait: A Taxonomy of Idle Games**, CHI 2018 article 621, [DOI](https://doi.org/10.1145/3173574.3174195)，[作者机构文献页](https://research.monash.edu/en/publications/playing-to-wait-a-taxonomy-of-idle-games/) | 机构出版摘要核对：66款挂机游戏的扎根理论分类；未获取出版社完整全文 | 挂机的价值在于规划与成长，注意力也是资源；只用于设计动机。 |
+| Anthony Pecorella (2016), **The Math of Idle Games, Part I**, [原作者行业技术文章](https://www.gamedeveloper.com/design/the-math-of-idle-games-part-i) | 原文定价、产出率、指数/多项式、声望示例 | 成本增长率与产出增长率的关系；非同行评审论文，不证明实际长期体验。 |
+
+结论：研究支持的不是公认的 RPG 伤害公式、抽卡概率或成长曲线，而是建模、目标、验证和反馈流程。万法角色系数、词缀预算、等级斜率、动作节奏、掉率和价格均为明确的工程假设，须经模拟与试玩检验。

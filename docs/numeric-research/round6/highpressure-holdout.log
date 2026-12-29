@@ -1,0 +1,9 @@
+rows 4608
+1.0 win 0.8921875 survival 0.8691621584100246
+1.6 win 0.615625 survival 0.734552123439008
+2.2 win 0.303125 survival 0.6480932141248427
+heal useful 12 of 48
+plague {'team': 'medic+thunder+poison', 'enemy': 'plague', 'lv': 150, 'pressure': 1.6, 'progress': 0.11220616104158489, 'survival': 0.045096400031414435, 'win': 0, 'effective_heal': 152.34777830604366, 'overheal': 63.88232875945635, 'heal_action_delta': 1.4375, 'blocked': 67.2533253495}
+purge_flank {'team': 'medic+body+summon', 'enemy': 'purge_flank', 'lv': 20, 'pressure': 2.2, 'progress': 0.13764279031877263, 'survival': 0.079225322998798, 'win': 0.375, 'effective_heal': -183.30427511662197, 'overheal': 220.90165561662158, 'heal_action_delta': -4.0625, 'blocked': 0.0}
+ward {'team': 'medic+thunder+poison', 'enemy': 'ward', 'lv': 150, 'pressure': 2.2, 'progress': 0.021976537878265395, 'survival': 0.05876576341230553, 'win': 0, 'effective_heal': 99.69840546788882, 'overheal': 430.62623492711117, 'heal_action_delta': -1.625, 'blocked': 0.0}
+healer {'team': 'medic+thunder+poison', 'enemy': 'healer', 'lv': 150, 'pressure': 2.2, 'progress': 0.5266934573960192, 'survival': 0.3055455359102259, 'win': 0.875, 'effective_heal': 1375.2656440005487, 'overheal': 562.1462826594513, 'heal_action_delta': 15.125, 'blocked': 0.0}

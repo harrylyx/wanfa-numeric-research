@@ -1,0 +1,9 @@
+foundation {'foundation': 27}
+clockwork {'clockwork': 75}
+archetypes {'archetypes': 24}
+loadout {'loadout': 960, 'swaps': 192}
+pack {'task': 'pack', 'arm': 'all', 'score': 200.0, 'wins': 448, 'ties': 43, 'pattern': 'AAAAAA', 'tag': 'M', 'rank': 2, 'proc': 3, 'ms': 15000} {'task': 'pack', 'arm': 'restricted', 'score': 187.5, 'wins': 320, 'ties': 1, 'pattern': 'AAAAAA', 'tag': '-', 'rank': 0, 'proc': 0, 'ms': 16200}
+plate {'task': 'plate', 'arm': 'all', 'score': 133.33333333333334, 'wins': 448, 'ties': 7, 'pattern': 'AAAAAA', 'tag': 'K', 'rank': 4, 'proc': 16, 'ms': 24000} {'task': 'plate', 'arm': 'restricted', 'score': 97.29729729729729, 'wins': 320, 'ties': 1, 'pattern': 'AAAAAA', 'tag': '-', 'rank': 0, 'proc': 0, 'ms': 34000}
+stress {'task': 'stress', 'arm': 'all', 'score': 18.0, 'wins': 448, 'ties': 1, 'pattern': 'VVVVVV', 'tag': 'S', 'rank': 4, 'proc': 4, 'ms': 30000} {'task': 'stress', 'arm': 'restricted', 'score': 15.75, 'wins': 320, 'ties': 1, 'pattern': 'VVVVVV', 'tag': '-', 'rank': 0, 'proc': 0, 'ms': 30000}
+matrix {'matrix': 1344, 'best': 27, 'diagnostics': 81, 'matched': 9}
+access {'timing': 48, 'worlds': 49152, 'milestones': 15}

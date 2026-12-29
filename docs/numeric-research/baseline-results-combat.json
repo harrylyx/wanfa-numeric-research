@@ -1,0 +1,14 @@
+{
+  "combat": {
+    "battles_main": 7840,
+    "battles_sensitivity": 672,
+    "battles_pets": 1344,
+    "win_rate_mean": 1,
+    "cell_all_win": 245,
+    "cell_all_lose": 0,
+    "team_mean_min": 1,
+    "team_mean_max": 1,
+    "max_tick_events": 8,
+    "max_root_procs": 3
+  }
+}

@@ -1,0 +1,3 @@
+journey checks passed. deterministic 1d same seed, exact claim retry, pure idle 700, explicit 6th overflow pause
+alternate loadout changes battle: preview argument verified
+explicit cold full pause seconds + manual claim/resume passed

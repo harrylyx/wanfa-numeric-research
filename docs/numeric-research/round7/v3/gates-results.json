@@ -1,0 +1,534 @@
+{
+  "raw": {
+    "development": {
+      "rows": 24192,
+      "groups": 1008,
+      "peak": [
+        3,
+        9
+      ]
+    },
+    "attributes": {
+      "rows": 16896,
+      "groups": 66,
+      "peak": [
+        3,
+        10
+      ]
+    },
+    "mechanisms": {
+      "rows": 15360,
+      "groups": 60,
+      "peak": [
+        3,
+        8
+      ]
+    },
+    "pressure": {
+      "rows": 36864,
+      "groups": 144,
+      "peak": [
+        3,
+        10
+      ]
+    },
+    "dependencies": {
+      "rows": 32768,
+      "groups": 128,
+      "peak": [
+        3,
+        9
+      ]
+    },
+    "qd": {
+      "rows": 34560,
+      "groups": 4320,
+      "peak": [
+        3,
+        9
+      ]
+    },
+    "sensitivity": {
+      "rows": 12096,
+      "groups": 1512,
+      "peak": [
+        3,
+        9
+      ]
+    },
+    "teams": {
+      "rows": 4116,
+      "groups": 4116,
+      "peak": [
+        3,
+        13
+      ]
+    },
+    "transfer": {
+      "rows": 10240,
+      "groups": 40,
+      "peak": [
+        3,
+        10
+      ]
+    },
+    "paths": {
+      "rows": 12800,
+      "groups": 50,
+      "peak": [
+        2,
+        4
+      ]
+    },
+    "two": {
+      "rows": 6144,
+      "groups": 24,
+      "peak": [
+        2,
+        4
+      ]
+    },
+    "confirmation": {
+      "rows": 64512,
+      "groups": 252,
+      "peak": [
+        3,
+        8
+      ]
+    }
+  },
+  "screen": {
+    "0": 343,
+    "1.6": 115,
+    "2.2": 26
+  },
+  "best_efficiency_change": 0.03619318198169985,
+  "battles": 2692333,
+  "wash": {
+    "paid": 169,
+    "useful": 132
+  },
+  "low_first_visit": [
+    {
+      "path": "low-1250001",
+      "arm": "base-29",
+      "team": "015",
+      "third": "15",
+      "pet": "none",
+      "anchor": "29",
+      "enemy": "melee",
+      "p": "0",
+      "n": "256",
+      "wins": "256",
+      "win": "1.0",
+      "lo": "0.9852156082782743",
+      "hi": "1",
+      "per_h": "349.2156096199093",
+      "hp": "0.9988282149996212",
+      "alive": "1.0",
+      "seconds": "2639.057289",
+      "trigger": "0",
+      "timeout": "0"
+    },
+    {
+      "path": "low-1250001",
+      "arm": "base-29",
+      "team": "015",
+      "third": "15",
+      "pet": "none",
+      "anchor": "29",
+      "enemy": "ward",
+      "p": "1.6",
+      "n": "256",
+      "wins": "256",
+      "win": "1.0",
+      "lo": "0.9852156082782743",
+      "hi": "1",
+      "per_h": "114.21646452034214",
+      "hp": "0.8862811024532135",
+      "alive": "1.0",
+      "seconds": "8068.889226",
+      "trigger": "0",
+      "timeout": "0"
+    },
+    {
+      "path": "low-1250001",
+      "arm": "base-29",
+      "team": "015",
+      "third": "15",
+      "pet": "none",
+      "anchor": "29",
+      "enemy": "ward",
+      "p": "2.2",
+      "n": "256",
+      "wins": "256",
+      "win": "1.0",
+      "lo": "0.9852156082782743",
+      "hi": "1",
+      "per_h": "102.75233167149707",
+      "hp": "0.7964700434422228",
+      "alive": "1.0",
+      "seconds": "8969.139532",
+      "trigger": "669",
+      "timeout": "0"
+    },
+    {
+      "path": "low-1250002",
+      "arm": "base-14",
+      "team": "016",
+      "third": "2",
+      "pet": "turtle",
+      "anchor": "14",
+      "enemy": "melee",
+      "p": "0",
+      "n": "256",
+      "wins": "256",
+      "win": "1.0",
+      "lo": "0.9852156082782743",
+      "hi": "1",
+      "per_h": "390.83186426218685",
+      "hp": "0.999951855852501",
+      "alive": "1.0",
+      "seconds": "2358.047243",
+      "trigger": "0",
+      "timeout": "0"
+    },
+    {
+      "path": "low-1250002",
+      "arm": "base-14",
+      "team": "016",
+      "third": "2",
+      "pet": "turtle",
+      "anchor": "14",
+      "enemy": "ward",
+      "p": "1.6",
+      "n": "256",
+      "wins": "256",
+      "win": "1.0",
+      "lo": "0.9852156082782743",
+      "hi": "1",
+      "per_h": "101.49954491518224",
+      "hp": "0.8763412040387484",
+      "alive": "1.0",
+      "seconds": "9079.843666",
+      "trigger": "2295",
+      "timeout": "0"
+    },
+    {
+      "path": "low-1250002",
+      "arm": "base-14",
+      "team": "016",
+      "third": "2",
+      "pet": "turtle",
+      "anchor": "14",
+      "enemy": "ward",
+      "p": "2.2",
+      "n": "256",
+      "wins": "256",
+      "win": "1.0",
+      "lo": "0.9852156082782743",
+      "hi": "1",
+      "per_h": "80.58288925745588",
+      "hp": "0.8428648119316994",
+      "alive": "1.0",
+      "seconds": "11436.671091",
+      "trigger": "4821",
+      "timeout": "0"
+    }
+  ],
+  "strict_diagnostic": {
+    "pairs": 6144,
+    "changed_cells": 1
+  },
+  "checks": [
+    {
+      "version": "r7-03",
+      "gate": "regression",
+      "value": "11",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "root_proc_cap",
+      "value": "4",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-03",
+      "gate": "legacy_push",
+      "value": "572",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "ordinary_min",
+      "value": "1.0",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "ordinary_p50",
+      "value": "12.332581",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "mid",
+      "value": "[1.0,0.9998372395833334,0.82080078125,0.69970703125]",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "max_win_1.6",
+      "value": "{\"win\":0.69970703125,\"lo\":0.6954183477834155,\"hi\":0.7039957147165845,\"n\":6144,\"median\":32.276395}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-03",
+      "gate": "max_win_2.2",
+      "value": "{\"win\":0.17366536458333334,\"lo\":0.16767037145825187,\"hi\":0.17966035770841482,\"n\":6144,\"median\":36.8}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "useful_stat.attack",
+      "value": "{\"point\":[\"2.2\"],\"adjusted\":[]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-03",
+      "gate": "useful_stat.hp",
+      "value": "{\"point\":[],\"adjusted\":[]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-03",
+      "gate": "useful_stat.armor",
+      "value": "{\"point\":[\"1.6\",\"2.2\"],\"adjusted\":[\"1.6\"]}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "useful_stat.res",
+      "value": "{\"point\":[\"1.6\"],\"adjusted\":[\"1.6\"]}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "useful_stat.crit",
+      "value": "{\"point\":[],\"adjusted\":[]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-03",
+      "gate": "useful_stat.haste",
+      "value": "{\"point\":[\"1.6\"],\"adjusted\":[\"1.6\"]}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "useful_stat.pen",
+      "value": "{\"point\":[\"1.6\"],\"adjusted\":[]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-03",
+      "gate": "useful_stat.shield",
+      "value": "{\"point\":[\"1.6\"],\"adjusted\":[\"1.6\"]}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "useful_stat.heal",
+      "value": "{\"point\":[\"1.6\"],\"adjusted\":[\"1.6\"]}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "useful_stat.dot",
+      "value": "{\"point\":[\"1\"],\"adjusted\":[\"1\"]}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "useful_stat.summon",
+      "value": "{\"point\":[],\"adjusted\":[]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-03",
+      "gate": "useful_mechanism.A",
+      "value": "{\"point\":[\"2.2\"],\"adjusted\":[\"2.2\"],\"cost\":[\"2.2\"]}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "useful_mechanism.B",
+      "value": "{\"point\":[\"1.6\"],\"adjusted\":[\"1.6\"],\"cost\":[\"2.2\"]}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "useful_mechanism.D",
+      "value": "{\"point\":[],\"adjusted\":[],\"cost\":[\"2.2\"]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-03",
+      "gate": "useful_mechanism.E",
+      "value": "{\"point\":[],\"adjusted\":[],\"cost\":[]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-03",
+      "gate": "useful_mechanism.F",
+      "value": "{\"point\":[\"1.6\",\"2.2\"],\"adjusted\":[\"1.6\",\"2.2\"],\"cost\":[]}",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-03",
+      "gate": "all.min_cells",
+      "value": "{\"133\":128,\"132\":2,\"233\":17}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "all-.max_top_share",
+      "value": "0.16666666666666666",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "all-.max_single_effect_share",
+      "value": "0.6666666666666666",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "all-eligible.max_top_share",
+      "value": "0.16666666666666666",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "all-eligible.max_single_effect_share",
+      "value": "0.6666666666666666",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "advanced.min_cells",
+      "value": "{\"133\":155,\"233\":75,\"132\":8,\"232\":2}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "advanced-.max_top_share",
+      "value": "0.2222222222222222",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "advanced-.max_single_effect_share",
+      "value": "0.7777777777777777",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-03",
+      "gate": "advanced-eligible.max_top_share",
+      "value": "0.2222222222222222",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "advanced-eligible.max_single_effect_share",
+      "value": "0.7777777777777777",
+      "result": "FAIL"
+    },
+    {
+      "version": "r7-03",
+      "gate": "viable.1.6.other",
+      "value": "{\"cells\":8,\"viable\":{\"DF-True\":2,\"DF-False\":2,\"EA-True\":1}}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "viable.1.6.support",
+      "value": "{\"cells\":40,\"viable\":{\"DF-True\":10,\"DF-False\":9,\"EA-True\":8,\"EA-False\":6}}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "viable.2.2.other",
+      "value": "{\"cells\":8,\"viable\":{\"DF-True\":2,\"DF-False\":1}}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "viable.2.2.support",
+      "value": "{\"cells\":40,\"viable\":{\"DF-True\":10,\"EA-True\":4,\"DF-False\":3,\"EA-False\":1}}",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "two_neighborhoods",
+      "value": "0.03619318198169985",
+      "result": "MISSING"
+    },
+    {
+      "version": "r7-03",
+      "gate": "ledger",
+      "value": "2692333",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "first_item",
+      "value": "89.776713",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "craft_or_enhance_funded",
+      "value": "10.863475",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "wash_funded",
+      "value": "10.863475",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "low_two",
+      "value": "[71884.211788,28687.928021]",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "four_pity",
+      "value": "1040",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "seven_day_paths",
+      "value": "12",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "90d_primary",
+      "value": "10",
+      "result": "PASS"
+    },
+    {
+      "version": "r7-03",
+      "gate": "wash_useful_per_payment",
+      "value": "{\"paid\":169,\"useful\":132}",
+      "result": "FAIL"
+    }
+  ],
+  "freeze": false
+}

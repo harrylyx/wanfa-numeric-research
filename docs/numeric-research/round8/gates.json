@@ -1,0 +1,161 @@
+{
+  "id": "r8",
+  "approval": "research only",
+  "development": {
+    "seed": 2100001,
+    "n": 12,
+    "teams": [
+      "012",
+      "460",
+      "102",
+      "246",
+      "014",
+      "621",
+      "312",
+      "430",
+      "510",
+      "254",
+      "350",
+      "453"
+    ],
+    "enemies": [
+      "ward2",
+      "flank2",
+      "rot2",
+      "healer2"
+    ],
+    "candidates": [
+      "S",
+      "T",
+      "W"
+    ]
+  },
+  "holdout": {
+    "seed": 2200001,
+    "n": 256,
+    "teams": [
+      "021",
+      "406",
+      "120",
+      "264",
+      "041",
+      "612",
+      "321",
+      "403",
+      "501",
+      "245",
+      "305",
+      "435"
+    ],
+    "enemies": [
+      "ward8",
+      "flank8",
+      "rot8",
+      "healer8"
+    ],
+    "screen_seed": 2210001,
+    "qd_seed": 2220001,
+    "dependency_seed": 2230001,
+    "economic_seed": 2240001,
+    "role_seed": 2250001
+  },
+  "roles": [
+    "sword",
+    "thunder",
+    "poison",
+    "body",
+    "summon",
+    "medic",
+    "array"
+  ],
+  "pressure": [
+    0,
+    0.7,
+    1,
+    1.3,
+    1.6,
+    2.2
+  ],
+  "gates": {
+    "ordinary_min": 0.85,
+    "ordinary_p50": [
+      10,
+      35
+    ],
+    "mid": [
+      0.4,
+      0.85
+    ],
+    "max_win_1.6": 0.5,
+    "max_win_2.2": 0.5,
+    "useful_stat": 0.03,
+    "useful_mechanism": 0.05,
+    "min_cells": 3,
+    "max_top_share": 0.6,
+    "viable": 0.6,
+    "max_single_effect_share": 0.75,
+    "first_item": 300,
+    "craft_or_enhance_funded": 3600,
+    "wash_funded": 7200,
+    "wash_useful": 0.03
+  },
+  "qd": {
+    "pairs": "ABDEF ordered distinct",
+    "forms": [
+      1,
+      2,
+      4
+    ],
+    "profiles": [
+      "offense",
+      "defense",
+      "sustain",
+      "trigger"
+    ],
+    "hp": [
+      0.45,
+      0.7,
+      0.9
+    ],
+    "hps": [
+      0.2,
+      1,
+      3
+    ],
+    "procs": [
+      0.1,
+      0.3,
+      0.6
+    ],
+    "feasible": 0.5,
+    "screen_n": 8,
+    "teams": [
+      "021",
+      "406",
+      "321",
+      "501"
+    ],
+    "enemies": [
+      "ward8",
+      "rot8",
+      "flank8"
+    ],
+    "pressure": [
+      1.6,
+      2.2
+    ]
+  },
+  "economic_policies": [
+    "fixed",
+    "auto",
+    "daily",
+    "active",
+    "low",
+    "set",
+    "enhance",
+    "inherit",
+    "wash",
+    "alternate"
+  ],
+  "gate_notes": "See PLAN.md. All R7 criteria retained."
+}

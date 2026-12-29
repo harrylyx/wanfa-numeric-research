@@ -1,0 +1,17 @@
+completed pure_idle 11001 floor 1 items 394974 elapsed 6.9
+completed pure_idle 11002 floor 1 items 395061 elapsed 14.0
+completed pure_idle 11003 floor 1 items 395247 elapsed 21.2
+completed pure_idle 11004 floor 1 items 395144 elapsed 28.6
+completed collector 11001 floor 614 items 203218 elapsed 32.8
+completed collector 11002 floor 604 items 199491 elapsed 36.8
+completed collector 11003 floor 619 items 208220 elapsed 41.0
+completed collector 11004 floor 554 items 166253 elapsed 44.3
+completed active 11001 floor 714 items 275320 elapsed 50.1
+completed active 11002 floor 699 items 262258 elapsed 55.6
+completed active 11003 floor 699 items 266547 elapsed 61.2
+completed active 11004 floor 679 items 250400 elapsed 66.4
+completed low_luck_stress 11001 floor 699 items 199657 elapsed 71.3
+completed low_luck_stress 11002 floor 684 items 193326 elapsed 75.7
+completed low_luck_stress 11003 floor 704 items 200038 elapsed 80.2
+completed low_luck_stress 11004 floor 649 items 170585 elapsed 84.2
+DONE 96 224 84.17

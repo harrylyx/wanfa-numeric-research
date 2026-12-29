@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "round12/pricing.py", line 178, in <module>
+    main()
+  File "round12/pricing.py", line 144, in main
+    bounds.append(upper(level, 1, ar, 640))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "round12/pricing.py", line 65, in upper
+    assert time_ms(baseline) > 0 and (not r["win"] or r["ms"] >= baseline["ms"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
