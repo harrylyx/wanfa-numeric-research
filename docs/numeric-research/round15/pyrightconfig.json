@@ -1,0 +1,12 @@
+{
+  "pythonVersion": "3.12",
+  "extraPaths": [
+    "exp0",
+    "../round10",
+    "../round11",
+    "../round12/capacity",
+    "../round13",
+    "../round14",
+    "../round12"
+  ]
+}

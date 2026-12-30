@@ -1,0 +1,86 @@
+{
+  "H1": {
+    "cases": {
+      "both": {
+        "tests": 763,
+        "z_crit": 3.824,
+        "significant": 0,
+        "over_3": 0,
+        "max_z": 1.907
+      },
+      "damage": {
+        "tests": 524,
+        "z_crit": 3.731,
+        "significant": 0,
+        "over_3": 0,
+        "max_z": 2.75
+      }
+    },
+    "configs": {
+      "tests": 4094,
+      "z_crit": 4.22,
+      "significant": 0,
+      "over_3": 0,
+      "max_z": 2.487
+    }
+  },
+  "H2": {
+    "both": {
+      "hits": 14,
+      "cases": 21,
+      "passed": true
+    },
+    "damage": {
+      "hits": 17,
+      "cases": 21,
+      "passed": true
+    }
+  },
+  "H3": {
+    "mean": 0.9845,
+    "se": 0.0048,
+    "ci95": [
+      0.9751,
+      0.994
+    ],
+    "passed": false
+  },
+  "heal_value": {
+    "AF-none": {
+      "mean": 3.4361,
+      "se": 0.0052,
+      "ci95": [
+        3.4259,
+        3.4464
+      ]
+    },
+    "BR-none": {
+      "mean": 4.4206,
+      "se": 0.0053,
+      "ci95": [
+        4.4103,
+        4.431
+      ]
+    }
+  },
+  "det_holes": {
+    "AF": 15,
+    "BR": 11,
+    "none": 0
+  },
+  "route": {
+    "AF": {
+      "P_all_C": 0.9873,
+      "median_s": 78.339
+    },
+    "BR": {
+      "P_all_C": 0.9991,
+      "median_s": 80.653
+    },
+    "none": {
+      "P_all_C": 0.7003,
+      "median_s": 76.96875
+    }
+  },
+  "swing_shrinks_configs": 114
+}

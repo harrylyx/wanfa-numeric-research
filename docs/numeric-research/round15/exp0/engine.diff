@@ -1,0 +1,141 @@
+--- ../round14/engine.py	2026-12-30 15:13:16
++++ exp0/noisy.py	2026-12-30 15:48:59
+@@ -1,10 +1,21 @@
+-"""R13 clock, with only the H decision replaced. See engine.diff."""
++"""R14 engine plus the two noise sources MODEL_SPEC already requires. See engine.diff.
+ 
+-from policy import select
+-from arena import H, D, math, penalty, shares
++rng=None keeps every R14 result bit-identical; otherwise each actor, the pet and
++the enemy pulse start at a uniform random phase and every hit or pulse share is
++scaled by U(0.92, 1.08).
++"""
++
++import sys
+ from collections import Counter
++from pathlib import Path
+ 
++sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "round14"))
++from policy import select  # also puts the R13 → R11 folders that hold arena on sys.path
+ 
++# isort: split
++from arena import D, H, math, penalty, shares
++
++
+ def fight(
+     actors,
+     scene,
+@@ -16,7 +27,15 @@
+     posture="0",
+     ledger=None,
+     policy="AF",
++    rng=None,
++    phase=True,
+ ):
++    def noise():
++        return 1 if rng is None else rng.uniform(0.92, 1.08)
++
++    def start(period):
++        return rng.randint(1, period) if rng is not None and phase else period
++
+     if not 1 <= len(actors) <= 3 or len({x.uid for x in actors}) != len(actors):
+         raise ValueError
+     assert len(actors) == 3 and factor is not None
+@@ -32,7 +51,7 @@
+     tax = penalty(posture, sizes)
+     cap = [H * x.base.v for x in actors]
+     health = cap[:]
+-    clock = [x.period for x in actors]
++    clock = [start(x.period) for x in actors]
+     enemy = [scene.hp] * scene.count
+     charges = [x.rank if x.node == "S" else 0 for x in actors]
+     hurt = [False] * len(actors)
+@@ -40,11 +59,11 @@
+     procs = [0] * len(actors)
+     shield = [0.0] * len(actors)
+     turns = [0] * len(actors)
+-    died = [None] * len(actors)
++    died: list[int | None] = [None] * len(actors)
+     doctor = absorbed = 0.0
+     t = 0
+-    pulse = 2000
+-    spirit = 4000 if pet else math.inf
++    pulse = start(2000)
++    spirit = start(4000) if pet else math.inf
+ 
+     def hit(i, j, raw, pen=0):
+         value = min(enemy[j], raw * 45 / (45 + scene.armor * (1 - pen)))
+@@ -131,24 +150,24 @@
+                 )
+                 hurt[i] = False
+                 procs[i] += 1
+-            hit(i, js[0], raw, pen)
++            hit(i, js[0], raw * noise(), pen)
+             if side:
+                 for j in js[1:]:
+-                    hit(i, j, raw)
++                    hit(i, j, raw * noise())
+             if a.node == "M" and turns[i] % 2 == 0 and len(js) > 1:
+                 for j in js[1:]:
+-                    hit(i, j, raw * factor[i].splash)
++                    hit(i, j, raw * factor[i].splash * noise())
+                 procs[i] += 1
+         if t == spirit and any(enemy):
+             spirit += 4000
+-            hit(3, targets()[0], 16 * pet_scale)
++            hit(3, targets()[0], 16 * pet_scale * noise())
+         if t == pulse and any(enemy):
+             pulse += 2000
+             weights = shares(posture, health, sizes)
+             for i, (w, a) in enumerate(zip(weights, actors)):
+                 if not w:
+                     continue
+-                d = scene.incoming * 2 * w * a.base.m(scene.mix)
++                d = scene.incoming * 2 * w * a.base.m(scene.mix) * noise()
+                 hurt[i] |= d > 0
+                 used = min(d, shield[i])
+                 shield[i] -= used
+@@ -170,23 +189,23 @@
+     )
+     assert stats["block_credit"] <= stats["spentT"] + 1e-8
+     assert stats["heal_credit"] <= stats["spentH"] + 1e-8
+-    return dict(
+-        stats=stats,
+-        win=int(not any(enemy)),
+-        damage=tuple(damage),
+-        triggers=tuple(procs),
+-        deaths=tuple(died),
+-        ms=t,
+-        first_death_ms=min((x for x in died if x), default=None),
+-        alive=sum(bool(x) for x in health),
+-        person_s=sum((x or t) for x in died) / 1000,
+-        removed=1 - sum(enemy) / (scene.hp * scene.count),
+-        lead_hp=health[0],
+-        lead_actions=turns[0],
+-        proc=procs[0],
+-        lead_damage=damage[0],
+-        pet_damage=damage[3],
+-        absorbed=absorbed,
+-        healed=doctor,
+-        rate=3600000 / (t + 3000) if not any(enemy) else 0,
+-    )
++    return {
++        "stats": stats,
++        "win": int(not any(enemy)),
++        "damage": tuple(damage),
++        "triggers": tuple(procs),
++        "deaths": tuple(died),
++        "ms": t,
++        "first_death_ms": min((x for x in died if x), default=None),
++        "alive": sum(bool(x) for x in health),
++        "person_s": sum((x or t) for x in died) / 1000,
++        "removed": 1 - sum(enemy) / (scene.hp * scene.count),
++        "lead_hp": health[0],
++        "lead_actions": turns[0],
++        "proc": procs[0],
++        "lead_damage": damage[0],
++        "pet_damage": damage[3],
++        "absorbed": absorbed,
++        "healed": doctor,
++        "rate": 3600000 / (t + 3000) if not any(enemy) else 0,
++    }

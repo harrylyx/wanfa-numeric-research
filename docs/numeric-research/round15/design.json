@@ -1,0 +1,200 @@
+{
+  "version": "r15-design-1",
+  "scale": {"a": 0.028, "b": 0.75, "k": 30, "floor_unit": 0.03},
+  "combat": {
+    "limit_ms": 75000,
+    "soft_enrage": {"start_ms": 45000, "per_s": 0.1},
+    "rest_ms": 3000,
+    "noise": 0.08,
+    "armor_k": 45,
+    "dmax": {"phys": 0.8, "magic": 0.7},
+    "rating_k": 22,
+    "crit_base": 0.08,
+    "crit_cap": 0.8,
+    "crit_damage": 0.65,
+    "caps": {"haste": 0.8, "pen": 0.7, "pow": 0.8},
+    "multiplier_cap": 1.6,
+    "energy_cap": 4,
+    "min_period_ms": 500,
+    "overflow_shield": 0.25,
+    "shield_cap": 0.5,
+    "aggro": [0.6, 0.25, 0.15],
+    "taunt": 4.0,
+    "dot_tick_ms": 1000,
+    "pet_period_ms": 4000,
+    "pet_power": 0.8
+  },
+  "stats": {
+    "per_point": {"atk": 1.2, "hp": 5, "arm": 1, "res": 1, "crit": 1, "haste": 1, "pen": 1, "pow": 1},
+    "price": {"atk": 1, "hp": 1, "arm": 1, "res": 1, "crit": 1, "haste": 1, "pen": 1, "pow": 1}
+  },
+  "schools": {
+    "body": {
+      "name": "体修",
+      "type": "phys",
+      "hp": 185,
+      "atk": 14,
+      "arm": 20,
+      "res": 9,
+      "period": 1800,
+      "power": 0.7863,
+      "basic": 0.8,
+      "thorns": 0.23,
+      "skill": {"cost": 3, "shield": 0.1, "taunt_ms": 3000}
+    },
+    "sword": {
+      "name": "剑修",
+      "type": "phys",
+      "hp": 115,
+      "atk": 24,
+      "arm": 8,
+      "res": 5,
+      "period": 1400,
+      "power": 0.7863,
+      "basic": 1.08,
+      "follow": {"count": 2, "coef": 0.68, "vuln": 0.15, "vuln_ms": 3000},
+      "skill": {"cost": 3, "coef": 2.2, "crit": 0.25}
+    },
+    "thunder": {
+      "name": "雷法",
+      "type": "magic",
+      "hp": 105,
+      "atk": 21,
+      "arm": 6,
+      "res": 9,
+      "period": 1600,
+      "power": 1.3225,
+      "basic": 0.94,
+      "shock": {"cap": 3, "ms": 8000},
+      "skill": {"cost": 3, "targets": 3, "coef": 0.8, "per_shock": 0.4, "per_poison": 0.16, "consume": 3}
+    },
+    "poison": {
+      "name": "毒修",
+      "type": "magic",
+      "hp": 115,
+      "atk": 17,
+      "arm": 7,
+      "res": 8,
+      "period": 1500,
+      "power": 1.0,
+      "basic": 0.45,
+      "dot": {"tick": 0.22, "ms": 5000, "cap": 10, "antiheal": 0.5},
+      "skill": {"cost": 3, "stacks": 3}
+    },
+    "summon": {
+      "name": "召唤",
+      "type": "magic",
+      "hp": 115,
+      "atk": 17,
+      "arm": 8,
+      "res": 8,
+      "period": 1700,
+      "power": 1.5209,
+      "basic": 0.62,
+      "skill": {"cost": 2, "cap": 2, "ms": 7000, "every_ms": 2000, "coef": 0.55}
+    },
+    "healer": {
+      "name": "医修",
+      "type": "magic",
+      "hp": 125,
+      "atk": 13,
+      "arm": 8,
+      "res": 12,
+      "period": 1650,
+      "power": 0.6141,
+      "basic": 0.78,
+      "heal": 1.5534,
+      "skill": {"cost": 3, "coef": 0.9, "below": 0.8, "count": 2}
+    },
+    "formation": {
+      "name": "阵修",
+      "type": "phys",
+      "hp": 120,
+      "atk": 16,
+      "arm": 9,
+      "res": 9,
+      "period": 1700,
+      "power": 1.5209,
+      "basic": 0.72,
+      "skill": {"cost": 3, "damage": 0.13, "vuln": 0.15, "ms": 4000}
+    }
+  },
+  "order": ["body", "sword", "formation", "summon", "thunder", "poison", "healer"],
+  "reference": {"team": ["body", "sword", "healer"], "pet": "turtle"},
+  "pets": {
+    "bird": {"name": "雷鸟", "coef": 1.3, "per_shock": 0.39},
+    "turtle": {"name": "玄龟", "below": 0.5, "shield": 0.1725},
+    "fox": {"name": "灵狐", "coef": 0.6, "vuln": 0.12, "ms": 4000},
+    "wood": {"name": "木灵", "heal": 1.19},
+    "crow": {"name": "火鸦", "coef": 0.5, "consume": 2, "per_stack": 1.56}
+  },
+  "enemies": {
+    "base": {"hp": 925.8, "atk": 69.126, "arm": 15, "res": 15, "period": 1400},
+    "families": {
+      "regular": {"name": "常规", "scale": 1.7069, "units": [{}]},
+      "swarm": {
+        "name": "群敌",
+        "scale": 1.8502,
+        "units": [{"hp": 0.42, "atk": 0.4}, {"hp": 0.42, "atk": 0.4}, {"hp": 0.42, "atk": 0.4}]
+      },
+      "armored": {"name": "重甲", "scale": 1.4984, "units": [{"arm": 4}]},
+      "warded": {"name": "法抗", "scale": 1.5814, "units": [{"res": 4, "type": "magic"}]},
+      "mender": {
+        "name": "治疗",
+        "scale": 1.4566,
+        "units": [{"hp": 0.75}, {"hp": 0.45, "atk": 0.3, "type": "magic", "heal": 0.06, "heal_below": 0.9}]
+      },
+      "burst": {"name": "爆发", "scale": 1.5723, "units": [{"atk": 0.55, "burst_every": 4, "burst": 5.0}]},
+      "blast": {"name": "群伤", "scale": 1.5661, "units": [{"atk": 0.8, "type": "magic", "aoe_every": 3, "aoe": 0.7}]},
+      "boss": {"name": "首领", "scale": 1.0984, "units": [{"hp": 2.5, "atk": 1.2, "enrage_ms": 30000, "enrage": 1.5}]}
+    },
+    "cycle": ["regular", "swarm", "armored", "blast", "warded", "mender", "burst"],
+    "boss_every": 5
+  },
+  "gear": {
+    "slots": [
+      {"name": "武器", "budget": 12, "main": "atk"},
+      {"name": "衣甲", "budget": 12, "main": "hp"},
+      {"name": "头冠", "budget": 9, "main": "arm"},
+      {"name": "玉佩", "budget": 9, "main": "res"},
+      {"name": "法珠", "budget": 9, "main": "pow"},
+      {"name": "护符", "budget": 9, "main": "hp"}
+    ],
+    "quality": {
+      "names": ["凡品", "精良", "稀有", "传说", "神话"],
+      "mult": [1, 1.15, 1.3, 1.42, 1.55],
+      "affixes": [1, 2, 3, 3, 4],
+      "reserve": [0, 0, 0, 0.18, 0.24]
+    },
+    "base_share": 0.44,
+    "random_share": 0.56,
+    "tier": {"value": [0.62, 0.72, 0.82, 0.91, 1.0], "prob": [0.36, 0.29, 0.2, 0.11, 0.04], "jitter": 0.9},
+    "enhance": 0.08,
+    "baseline_quality": 2,
+    "preferred": {
+      "body": ["hp", "arm", "res", "atk"],
+      "sword": ["atk", "crit", "haste", "pen"],
+      "thunder": ["atk", "haste", "pen", "crit"],
+      "poison": ["pow", "haste", "atk", "pen"],
+      "summon": ["pow", "haste", "atk", "pen"],
+      "healer": ["pow", "haste", "hp", "res"],
+      "formation": ["haste", "atk", "hp", "crit"]
+    }
+  },
+  "mechanisms": {
+    "body": {"name": "不动", "mods": {"shield_mult": 0.6, "thorns": 0.2}},
+    "sword": {"name": "剑意", "mods": {"follow_count": 1}},
+    "thunder": {"name": "雷池", "mods": {"per_shock": 0.25}},
+    "poison": {"name": "蚀骨", "mods": {"tick_mult": 0.3}},
+    "summon": {"name": "万灵", "mods": {"summon_cap": 1}},
+    "healer": {"name": "回天", "mods": {"overflow": 0.5, "heal_mult": 0.1}},
+    "formation": {"name": "八阵", "mods": {"buff_damage": 0.07, "buff_ms": 1000}}
+  },
+  "sets": {
+    "jianpo": {"name": "剑魄", "school": "sword", "two": {"crit_damage": 0.2}, "four": {"follow_crit": 1}},
+    "leiji": {"name": "雷殛", "school": "thunder", "two": {"per_shock": 0.15}, "four": {"shock_cap": 2}},
+    "jinshen": {"name": "金身", "school": "body", "two": {"shield_mult": 0.3}, "four": {"taken": -0.08}},
+    "huichun": {"name": "回春", "school": "healer", "two": {"heal_mult": 0.15}, "four": {"overflow": 0.35}}
+  },
+  "stars": {"max": 5, "class_per_star": 0.03, "pet_per_star": 0.1}
+}
