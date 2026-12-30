@@ -1,0 +1,61 @@
+{
+  "version": "r15-targets-1",
+  "legend": {
+    "S": "MODEL_SPEC 建议门槛（产品待确认，本轮按此执行）",
+    "R": "MODEL_SPEC 规则或约束",
+    "A": "本轮研究假设（可由产品替换）",
+    "P1": "硬约束：必须通过",
+    "P2": "主目标：留出集 ≥90% 落在容差内",
+    "P3": "次目标：报告，不阻断"
+  },
+  "conventions": {
+    "floor_power": "1 层 = 全部可成长属性 ×exp(0.03)，层数差 L 与相对强度 x 互换：x = exp(0.03 L)",
+    "L50": "胜率 50% 所需的相对层数（logistic 极大似然拟合）；越小越强",
+    "team_strength": "M(team) = Σ_敌族 w_敌族 × L50(team, 敌族)，w 为塔层出现频率",
+    "reference_team": "体修-剑修-医修（前、中、后），默认灵宠玄龟"
+  },
+  "targets": [
+    {"id": "E1", "group": "encounter", "priority": "P2", "source": "S §1", "metric": "参考队边界首通（胜率 50–85% 的层）获胜耗时 P50", "band": [20, 45], "unit": "s"},
+    {"id": "E2", "group": "encounter", "priority": "P2", "source": "S §1", "metric": "参考队刷宝层（胜率 85–98% 的层）获胜耗时 P50", "band": [10, 30], "unit": "s"},
+    {"id": "E3", "group": "encounter", "priority": "P2", "source": "S §1", "metric": "挑战带宽：胜率从 85% 降到 50% 跨越的层数（保证存在 50–85% 的边界层）", "band": [1, 6], "unit": "floor"},
+    {"id": "E4", "group": "encounter", "priority": "P2", "source": "S §1", "metric": "刷宝带宽：胜率从 98% 降到 85% 跨越的层数", "band": [1.5, 8], "unit": "floor"},
+    {"id": "E5", "group": "encounter", "priority": "P3", "source": "A", "metric": "刷宝层超时失败占全部战斗比例", "band": [0, 0.02], "unit": "ratio"},
+
+    {"id": "B1", "group": "balance", "priority": "P2", "source": "A", "metric": "每派：含该派的最佳队 M 与全局最佳 M 之差", "band": [0, 3], "unit": "floor"},
+    {"id": "B2", "group": "balance", "priority": "P2", "source": "R §5 / A", "metric": "每派至少进入一个敌族的前 5 队（84 种多重集队伍）", "band": [1, 8], "unit": "families"},
+    {"id": "B3", "group": "balance", "priority": "P1", "source": "R §10 / A", "metric": "在全部 8 个敌族上都与该族最佳差 ≤1 层的队伍数", "band": [0, 0], "unit": "teams"},
+    {"id": "B4", "group": "balance", "priority": "P2", "source": "R §5", "metric": "不含体修与医修的最佳队 M 与全局最佳之差（非强制战法牧）", "band": [0, 4], "unit": "floor"},
+    {"id": "B5", "group": "balance", "priority": "P3", "source": "A", "metric": "最佳同派三人队 M 与全局最佳之差（可行但非最优）", "band": [1, 8], "unit": "floor"},
+    {"id": "B6", "group": "balance", "priority": "P3", "source": "A", "metric": "M 前 10 队覆盖的流派数", "band": [5, 7], "unit": "schools"},
+    {"id": "B7", "group": "balance", "priority": "P2", "source": "R §5 / A", "metric": "灵宠：每只灵宠在前 20 队中作为最佳（或差 ≤0.5 层）的队伍数", "band": [2, 20], "unit": "teams"},
+    {"id": "B8", "group": "balance", "priority": "P3", "source": "A", "metric": "最佳灵宠相对无灵宠的提升（参考队，M）", "band": [1.5, 5], "unit": "floor"},
+
+    {"id": "G1", "group": "gear", "priority": "P2", "source": "R §3", "metric": "每个词条至少一派的单位预算边际价值 ≥ 该派最佳词条的 80%", "band": [1, 7], "unit": "schools"},
+    {"id": "G2", "group": "gear", "priority": "P3", "source": "A", "metric": "对 7 派都 ≥ 最佳 90% 的万能词条数", "band": [0, 0], "unit": "affixes"},
+    {"id": "G3", "group": "gear", "priority": "P2", "source": "R §3", "metric": "套装 2/4 件在适用派的价值 / 同额预留预算换成普通词条的价值", "band": [0.9, 1.5], "unit": "ratio"},
+    {"id": "G4", "group": "gear", "priority": "P2", "source": "R §3", "metric": "流派机制装备在本派的价值 / 同额预留预算换成普通词条的价值", "band": [1.0, 1.6], "unit": "ratio"},
+    {"id": "G5", "group": "gear", "priority": "P3", "source": "A", "metric": "单件装备品质 +1 档的提升", "band": [0.3, 3], "unit": "floor"},
+
+    {"id": "P1", "group": "progression", "priority": "P2", "source": "S §1", "metric": "前 15 分钟有意义换装次数（中位玩家）", "band": [3, 30], "unit": "count"},
+    {"id": "P2", "group": "progression", "priority": "P2", "source": "S §1", "metric": "基础流派成型 P50（三人各有本派机制装备，且其余 5 槽 ≥4 件稀有及以上、等级不低于前沿 20 层）", "band": [1, 3], "unit": "day"},
+    {"id": "P3", "group": "progression", "priority": "P2", "source": "S §1", "metric": "主输出 2 件套成型 P50", "band": [3, 7], "unit": "day"},
+    {"id": "P4", "group": "progression", "priority": "P2", "source": "S §1", "metric": "主输出 4 件套成型 P50（P90 另报，≤21 天）", "band": [5, 14], "unit": "day"},
+    {"id": "P5", "group": "progression", "priority": "P2", "source": "S §1", "metric": "定向秘境获得指定流派机制装备 P90 挂机时长", "band": [2, 8], "unit": "hour"},
+    {"id": "P6", "group": "progression", "priority": "P1", "source": "S §1", "metric": "低运玩家（P10）第 7、30 天前沿 / 中位前沿", "band": [0.85, 1], "unit": "ratio"},
+    {"id": "P7", "group": "progression", "priority": "P3", "source": "A", "metric": "中位玩家前沿层：第 1 / 7 / 30 天", "band": [[40, 80], [120, 200], [250, 450]], "unit": "floor"},
+    {"id": "P8", "group": "progression", "priority": "P2", "source": "A", "metric": "第 1–30 天内无首通的最长连续时长（P10 玩家）", "band": [0, 24], "unit": "hour"},
+    {"id": "P9", "group": "progression", "priority": "P2", "source": "R §9", "metric": "纯挂机（不消费不换装）玩家所在刷宝层成功率", "band": [0.85, 1], "unit": "ratio"},
+
+    {"id": "X1", "group": "economy", "priority": "P1", "source": "R §6", "metric": "分解 / 转换闭环在任一资源上的净产出（价格向量非负）", "band": [null, 0], "unit": "resource"},
+    {"id": "X2", "group": "economy", "priority": "P1", "source": "R §8", "metric": "账本守恒误差与负余额次数", "band": [0, 0], "unit": "count"},
+    {"id": "X3", "group": "economy", "priority": "P2", "source": "R §8", "metric": "中位玩家第 1/7/30 天各资源下一次有意义消费的等待", "band": [0, 4], "unit": "hour"},
+    {"id": "X4", "group": "economy", "priority": "P2", "source": "R §8", "metric": "中位玩家第 7/30 天各资源余额 / 下一次消费价格", "band": [0, 20], "unit": "ratio"},
+    {"id": "X5", "group": "economy", "priority": "P1", "source": "R §7", "metric": "抽卡精确递推与蒙特卡洛 P50/P90/均值相对误差", "band": [0, 0.01], "unit": "ratio"},
+    {"id": "X6", "group": "economy", "priority": "P1", "source": "R §7", "metric": "道侣满星相对 0 星的强度提升上界", "band": [0, 6], "unit": "floor"},
+    {"id": "X7", "group": "economy", "priority": "P2", "source": "R §9", "metric": "默认自动分解下 8 小时离线收件箱件数（P99），且无高价值物品被销毁", "band": [0, 300], "unit": "items"},
+
+    {"id": "N1", "group": "numeric", "priority": "P1", "source": "R §2.1", "metric": "第 1e3/1e6/1e9 层对数尺度计算有限且相对比值误差", "band": [0, 1e-9], "unit": "ratio"},
+    {"id": "V1", "group": "validity", "priority": "P1", "source": "R §10", "metric": "旅程战斗代理在留出快照上胜率绝对误差 RMSE", "band": [0, 0.05], "unit": "ratio"},
+    {"id": "R1", "group": "robustness", "priority": "P1", "source": "METHODOLOGY v2 §6", "metric": "关键参数 ±10% 单因素扰动下 P1 失败数", "band": [0, 0], "unit": "count"}
+  ]
+}
